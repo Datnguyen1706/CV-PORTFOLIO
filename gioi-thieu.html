@@ -575,16 +575,82 @@
 
 
     <!-- Footer -->
-    <footer class="border-t border-emerald-500/15 py-6 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
-      <div class="font-mono">
-        © 2026 <span class="text-emerald-300 font-semibold">Nguyễn Chí Đạt</span> • LHU 25CT111 • MSSV 125000004
+    <footer id="shared-contact-footer" class="pt-6 pb-12 px-4 sm:px-8 max-w-7xl mx-auto">
+      <!-- Animated Contact Divider matching tandien-nexus -->
+      <div class="flex items-center gap-4 mb-6">
+        <div class="flex-1 h-px bg-gradient-to-r from-transparent to-emerald-400/50"></div>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full forest-glass font-mono text-[11px] font-semibold tracking-[0.14em] text-emerald-300 uppercase">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#e09644] animate-pulse"></span>
+          <span>LIÊN HỆ &amp; VỊ TRÍ</span>
+          <span class="text-emerald-400">⌄</span>
+        </div>
+        <div class="flex-1 h-px bg-gradient-to-l from-transparent to-emerald-400/50"></div>
       </div>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">GitHub</a>
-        <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Zalo</a>
-        <a href="mailto:lenguyenthanhdat356@gmail.com" class="hover:text-emerald-300 transition">Email</a>
+
+      <!-- 2-Column Global Contact Card + Dark Google Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-5 items-stretch">
+        <!-- Left: LHU & Student Contact Info Card -->
+        <div class="lg:col-span-7 forest-glass rounded-3xl p-6 sm:p-7 border-l-4 border-l-emerald-400 flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Trường Đại học Lạc Hồng – Cơ sở 1</h3>
+            <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed mb-4">
+              Nơi học tập, nghiên cứu thực hành công nghệ và phát triển các dự án cá nhân cùng tập thể lớp 25CT111.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-emerald-100/90">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">▪</span><span><strong class="text-white">Địa chỉ:</strong> Số 10, Huỳnh Văn Nghệ, P. Bửu Long, TP. Biên Hòa, tỉnh Đồng Nai</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">▪</span><span><strong class="text-white">Thông tin sinh viên:</strong> Nguyễn Chí Đạt – MSSV: 125000004 (Lớp 25CT111)</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">▪</span><span><strong class="text-white">Đơn vị:</strong> Khoa Công nghệ Thông tin – Trường Đại học Lạc Hồng</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">▪</span><span><strong class="text-white">Email:</strong> <span class="text-emerald-300 font-mono">lenguyenthanhdat356@gmail.com</span></span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">▪</span><span><strong class="text-white">Điện thoại / Zalo:</strong> <span class="text-emerald-300 font-mono">0773 903 913</span></span></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="tel:0773903913" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-xs transition">
+              <span>Gọi điện</span>
+            </a>
+            <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-950/90 border border-emerald-500/30 hover:border-emerald-400 text-emerald-200 hover:text-emerald-300 font-semibold text-xs transition">
+              <span>Nhắn Zalo ↗</span>
+            </a>
+            <a href="mailto:lenguyenthanhdat356@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-950/90 border border-emerald-500/30 hover:border-emerald-400 text-emerald-200 hover:text-emerald-300 font-semibold text-xs transition">
+              <span>Gửi Email</span>
+            </a>
+            <button type="button" onclick="copyText('lenguyenthanhdat356@gmail.com', 'Đã sao chép Email')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-950/90 border border-emerald-500/30 hover:border-emerald-400 text-emerald-200 hover:text-emerald-300 font-semibold text-xs transition">
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Embedded Dark-Mode Google Map -->
+        <div class="lg:col-span-5 forest-glass rounded-3xl overflow-hidden min-h-[290px] relative">
+          <iframe
+            title="Bản đồ Đại học Lạc Hồng Cơ sở 1"
+            src="https://maps.google.com/maps?q=%C4%90%E1%BA%A1i+h%E1%BB%8Dc+L%E1%BA%A1c+H%E1%BB%93ng+C%C6%A1+s%E1%BB%9F+1,+Bi%C3%AAn+H%C3%B2a&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[290px] border-0"
+            style="filter: invert(90%) hue-rotate(180deg) brightness(92%) contrast(92%);"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <a href="https://maps.google.com/?q=Đại+học+Lạc+Hồng+Cơ+sở+1,+Biên+Hòa,+Đồng+Nai" target="_blank" rel="noopener noreferrer"
+             class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-forest-950/90 border border-emerald-400/45 text-emerald-300 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs backdrop-blur-md transition">
+            Mở Google Maps ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="forest-glass rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-emerald-200/75">
+        <div>
+          © 2026 <span class="text-emerald-300 font-semibold">Nguyễn Chí Đạt</span> • LHU 25CT111 • MSSV 125000004
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">GitHub</a>
+          <a href="mailto:lenguyenthanhdat356@gmail.com" class="hover:text-emerald-300 transition">Email</a>
+          <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Zalo</a>
+        </div>
       </div>
     </footer>
+
   </div>
 
 

@@ -426,30 +426,39 @@
     <section id="hero" class="relative flex items-center pt-6 pb-8 px-4 sm:px-8 max-w-7xl mx-auto">
       <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         <!-- Left Intro -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full forest-glass text-xs font-mono text-emerald-300">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
             </span>
-            <span data-i18n="hero.badge">Sinh viên CNTT • Đại học Lạc Hồng • Lớp 25CT111</span>
+            <span data-i18n="hero.badge">IT STUDENT • ĐẠI HỌC LẠC HỒNG</span>
           </div>
 
-          <div class="space-y-3">
-            <p class="text-sm sm:text-base font-medium text-emerald-300/90 tracking-wide" data-i18n="hero.greeting">Xin chào, tôi là</p>
+          <div class="space-y-3 border-l-4 border-emerald-400 pl-4 py-1 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+            <p class="text-xs sm:text-sm font-mono text-emerald-300/90 tracking-wide" data-i18n="hero.greeting">Xin chào, tôi là</p>
             <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-emerald-gradient">
               Nguyễn Chí Đạt
             </h1>
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role1">Thiết kế UI/UX &amp; Đồ họa</span>
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role2">Dựng Video</span>
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role3">Lập trình Fullstack &amp; IoT</span>
-            </div>
+            <p class="text-sm sm:text-lg font-semibold text-emerald-100/90 leading-snug" data-i18n="hero.tagline">
+              Thiết kế UI/UX, Lập trình Fullstack &amp; Hệ thống IoT / Computer Vision.
+            </p>
           </div>
 
-          <p class="text-sm sm:text-base text-emerald-100/75 max-w-2xl leading-relaxed" data-i18n="hero.desc">
-            Kết hợp tư duy thẩm mỹ của Thiết kế &amp; Dựng video cùng nền tảng kỹ thuật Lập trình Web Fullstack, Trí tuệ nhân tạo (Computer Vision) và Hệ thống nhúng IoT để tạo ra các sản phẩm công nghệ thực tiễn, mượt mà và giàu tính sáng tạo.
+          <p class="text-sm sm:text-base text-emerald-100/80 max-w-2xl leading-relaxed" data-i18n="hero.desc">
+            Sinh viên ngành Công nghệ Thông tin (Lớp 25CT111 • MSSV: 125000004) tại Đại học Lạc Hồng. Đam mê kết hợp tư duy thẩm mỹ trong Thiết kế &amp; Dựng video với nền tảng kỹ thuật Web Fullstack, Trí tuệ nhân tạo (OpenCV) và Hệ thống nhúng IoT để tạo nên các sản phẩm thực tiễn, mượt mà.
           </p>
+
+          <!-- 7 Skill Pills (Synced with ChiDat.Nexus) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">UI/UX &amp; Figma</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">HTML5 / CSS3</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">JavaScript / React</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Node.js / SQL</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Python / OpenCV</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">ESP32 / IoT</span>
+            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Video / Premiere</span>
+          </div>
 
           <!-- Action CTA Row -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -467,8 +476,22 @@
             </button>
           </div>
 
-          <!-- Social & Quick Identity Row -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
+          <!-- Status + Location + Social Row -->
+          <div class="pt-3 border-t border-emerald-500/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/60">TRẠNG THÁI:</span>
+              <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+                <span class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80]"></span>
+                Open for Internship
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/60">ĐỊA ĐIỂM:</span>
+              <span class="font-semibold text-white">Biên Hòa, Đồng Nai</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
             <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
               <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
@@ -898,6 +921,10 @@
     const GRAD_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/graduation.jpg";
     const GRAD_SRC = IS_SANDBOX_EMBED ? GRAD_CDN : GRAD_LOCAL;
 
+    const ABOUT_LOCAL = "./assets/about-cafe.jpg";
+    const ABOUT_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/about-cafe.jpg";
+    const ABOUT_SRC = IS_SANDBOX_EMBED ? ABOUT_CDN : ABOUT_LOCAL;
+
     function hydrateAvatars() {
       document.querySelectorAll('img[data-avatar]').forEach(img => {
         img.decoding = 'async';
@@ -908,6 +935,16 @@
           }
         };
         img.src = AVATAR_SRC;
+      });
+      document.querySelectorAll('img[data-about-photo]').forEach(img => {
+        img.decoding = 'async';
+        img.onerror = function() {
+          if (this.src !== ABOUT_CDN) {
+            this.onerror = null;
+            this.src = ABOUT_CDN;
+          }
+        };
+        img.src = ABOUT_SRC;
       });
       document.querySelectorAll('img[data-grad]').forEach(img => {
         img.decoding = 'async';
@@ -952,12 +989,10 @@
         'nav.cv': 'CV Studio',
         'canvas.hint': 'Nhấp vào nền tối để trồng cây xanh phát sáng',
         'canvas.clear': 'Dọn',
-        'hero.badge': 'Sinh viên CNTT • Đại học Lạc Hồng • Lớp 25CT111',
+        'hero.badge': 'IT STUDENT • ĐẠI HỌC LẠC HỒNG',
         'hero.greeting': 'Xin chào, tôi là',
-        'hero.role1': 'Thiết kế UI/UX & Đồ họa',
-        'hero.role2': 'Dựng Video',
-        'hero.role3': 'Lập trình Fullstack & IoT',
-        'hero.desc': 'Kết hợp tư duy thẩm mỹ của Thiết kế & Dựng video cùng nền tảng kỹ thuật Lập trình Web Fullstack, Trí tuệ nhân tạo (Computer Vision) và Hệ thống nhúng IoT để tạo ra các sản phẩm công nghệ thực tiễn, mượt mà và giàu tính sáng tạo.',
+        'hero.tagline': 'Thiết kế UI/UX, Lập trình Fullstack & Hệ thống IoT / Computer Vision.',
+        'hero.desc': 'Sinh viên ngành Công nghệ Thông tin (Lớp 25CT111 • MSSV: 125000004) tại Đại học Lạc Hồng. Đam mê kết hợp tư duy thẩm mỹ trong Thiết kế & Dựng video với nền tảng kỹ thuật Web Fullstack, Trí tuệ nhân tạo (OpenCV) và Hệ thống nhúng IoT để tạo nên các sản phẩm thực tiễn, mượt mà.',
         'hero.ctaProjects': 'Khám phá Dự án',
         'hero.ctaCV': 'Mở CV Studio (A4)',
         'card.cardTitle': 'THẺ SINH VIÊN • STUDENT ID',
@@ -972,8 +1007,9 @@
         'about.title': 'Giới thiệu & Định hướng',
         'about.spotlightBadge': 'Soi kính lúp',
         'about.spotlightHint': 'Di chuột (hoặc chạm) vào ảnh để soi lớp ẩn Midnight Blueprint',
-        'about.personalTitle': 'THÔNG TIN CÁ NHÂN',
-        'about.personalDesc': 'Sinh viên ngành Công nghệ Thông tin tại Đại học Lạc Hồng (Lac Hong University) với tinh thần ham học hỏi, tư duy logic và cẩn trọng trong công việc. Yêu thích kết hợp giữa Thiết kế UI/UX, Dựng video, Lập trình Website Fullstack và Hệ thống nhúng IoT — Thị giác máy tính (Computer Vision). Mục tiêu trở thành một kỹ sư công nghệ vững chuyên môn và giàu tính sáng tạo trong tương lai.',
+        'about.personalTitle': 'THÔNG TIN CÁ NHÂN • BẢN THÂN TÔI',
+        'about.personalDesc': 'Xin chào, tôi là Nguyễn Chí Đạt (MSSV: 125000004), sinh viên lớp 25CT111 ngành Công nghệ Thông tin tại Trường Đại học Lạc Hồng. Tôi theo đuổi định hướng kết hợp giữa sáng tạo thị giác (Thiết kế UI/UX, Đồ họa & Dựng Video) với tư duy kỹ thuật hệ thống (Lập trình Website Fullstack, IoT và Thị giác máy tính OpenCV). Trong quá trình học tập và thực hành tại phòng lab, tôi luôn coi trọng sự chỉn chu từ từng dòng mã đến trải nghiệm người dùng, không ngừng thử nghiệm các giải pháp công nghệ thực tế để biến ý tưởng thành sản phẩm hoàn chỉnh.',
+        'about.personalQuote': '“Không ngừng học hỏi, không ngừng hoàn thiện bản thân.”',
         'about.eduLabel': 'HỌC VẤN • EDUCATION',
         'about.eduHeading': 'Học vấn',
         'about.eduBullet1': 'Đã hoàn thành chương trình học Tiểu học, THCS, THPT tại Lê Quý Đôn - Quyết Thắng với kết quả trung bình ở mức khá.',
@@ -1004,7 +1040,8 @@
         'certs.langTitle': 'Chứng chỉ Ngoại ngữ',
         'certs.langDesc': 'Chứng chỉ Tiếng Anh giao tiếp & đọc hiểu tài liệu kỹ thuật CNTT chuyên ngành.',
         'certs.viewBtn': 'Xem minh chứng',
-        'projects.title': 'Dự án tiêu biểu',
+        'projects.title': 'Dự án & Kỹ năng Chuyên ngành',
+        'projects.subtitle': 'Tổng hợp các đồ án tiêu biểu của Nguyễn Chí Đạt (LHU • 25CT111) ở cả 4 mảng: Hệ thống IoT nhúng, AI Thị giác máy tính, Website Fullstack và Thiết kế UI/UX — Dựng Video.',
         'projects.filterAll': 'Tất cả',
         'projects.threeTitle': 'MÔ HÌNH 3D TƯƠNG TÁC (THREE.JS) — KÉO CHUỘT ĐỂ XOAY',
         'projects.viewDetail': 'Chi tiết & Mã nguồn',
@@ -1037,12 +1074,10 @@
         'nav.cv': 'CV Studio',
         'canvas.hint': 'Click anywhere on the dark sky to grow glowing trees',
         'canvas.clear': 'Clear',
-        'hero.badge': 'IT Student • Lac Hong University • Class 25CT111',
+        'hero.badge': 'IT STUDENT • LAC HONG UNIVERSITY',
         'hero.greeting': 'Hello, I am',
-        'hero.role1': 'UI/UX & Graphic Design',
-        'hero.role2': 'Video Editing',
-        'hero.role3': 'Fullstack Web & IoT Dev',
-        'hero.desc': 'Blending visual craft in Graphic Design & Video Editing with technical mastery in Fullstack Web Development, Computer Vision, and IoT Embedded Systems to build practical, creative products.',
+        'hero.tagline': 'UI/UX Design, Fullstack Web Development & IoT / Computer Vision Systems.',
+        'hero.desc': 'Information Technology student (Class 25CT111 • ID: 125000004) at Lac Hong University. Passionate about combining visual craft in Design & Video Editing with Fullstack Web Development, AI Computer Vision (OpenCV), and IoT Embedded Systems to build practical, smooth products.',
         'hero.ctaProjects': 'Explore Projects',
         'hero.ctaCV': 'Open CV Studio (A4)',
         'card.cardTitle': 'STUDENT ID CARD • LHU',
@@ -1057,8 +1092,9 @@
         'about.title': 'About & Career Focus',
         'about.spotlightBadge': 'Spotlight',
         'about.spotlightHint': 'Hover (or touch) the portrait to reveal the hidden Midnight Blueprint layer',
-        'about.personalTitle': 'PERSONAL INFORMATION',
-        'about.personalDesc': 'Information Technology student at Lac Hong University (Class 25CT111) with strong curiosity, logical thinking, and careful craftsmanship. Passionate about combining UI/UX Design, Video Editing, Fullstack Web Development, and IoT / Computer Vision systems to build practical, creative products.',
+        'about.personalTitle': 'PERSONAL INFORMATION • ABOUT ME',
+        'about.personalDesc': 'Hello, I am Nguyen Chi Dat (Class 25CT111, ID: 125000004) at Lac Hong University. My focus bridges visual craftsmanship—UI/UX Design, Graphic Design, and Video Editing—with solid engineering in Fullstack Web Development, IoT Embedded Systems, and Computer Vision. Through hands-on lab projects and web platforms, I strive to build reliable, user-centered technology products.',
+        'about.personalQuote': '“Never stop learning, never stop improving yourself.”',
         'about.eduLabel': 'EDUCATION',
         'about.eduHeading': 'Education',
         'about.eduBullet1': 'Completed Primary, Secondary, and High School programs at Le Quy Don - Quyet Thang School with good academic standing.',
@@ -1089,7 +1125,8 @@
         'certs.langTitle': 'Foreign Language Certificate',
         'certs.langDesc': 'English communication & technical IT documentation reading proficiency.',
         'certs.viewBtn': 'View Certificate',
-        'projects.title': 'Featured Projects',
+        'projects.title': 'Projects & Technical Expertise',
+        'projects.subtitle': 'Flagship practical projects by Nguyen Chi Dat (LHU • 25CT111) across IoT Embedded Systems, AI Computer Vision, Fullstack Web, and UI/UX Design — Video Editing.',
         'projects.filterAll': 'All',
         'projects.threeTitle': 'INTERACTIVE 3D MODEL (THREE.JS) — DRAG TO ORBIT',
         'projects.viewDetail': 'Details & Code',
@@ -1122,12 +1159,10 @@
         'nav.cv': '简历工作室',
         'canvas.hint': '点击背景任意位置即可生长发光绿树与花瓣',
         'canvas.clear': '清除',
-        'hero.badge': '信息技术专业学生 • 雒鸿大学 • 25CT111班',
+        'hero.badge': 'IT STUDENT • 雒鸿大学',
         'hero.greeting': '你好，我是',
-        'hero.role1': 'UI/UX 与平面设计',
-        'hero.role2': '视频剪辑',
-        'hero.role3': '全栈网站 & 物联网开发',
-        'hero.desc': '将设计与视频剪辑的审美思维与全栈Web开发、计算机视觉及物联网嵌入式技术相结合，打造实用且富有创意的数字产品。',
+        'hero.tagline': 'UI/UX 设计、全栈网站开发与物联网 / 计算机视觉系统。',
+        'hero.desc': '雒鸿大学信息技术专业学生（25CT111班 • 学号：125000004）。热衷将 UI/UX 设计与视频剪辑审美，与全栈 Web 开发、OpenCV 计算机视觉及物联网嵌入式技术相结合，打造实用且流畅的数字产品。',
         'hero.ctaProjects': '浏览项目',
         'hero.ctaCV': '打开 A4 简历',
         'card.cardTitle': '学生证 • STUDENT ID',
@@ -1142,8 +1177,9 @@
         'about.title': '个人简介与发展方向',
         'about.spotlightBadge': '聚光灯',
         'about.spotlightHint': '移动鼠标（或触摸）照片，揭示隐藏的蓝图图层',
-        'about.personalTitle': '个人信息',
-        'about.personalDesc': '雒鸿大学信息技术专业学生，具备扎实逻辑思维与严谨工作态度，热衷将 UI/UX 设计、视频剪辑、全栈网站开发与物联网视觉技术结合，打造富有创意的实用项目。',
+        'about.personalTitle': '个人信息 • 关于我',
+        'about.personalDesc': '你好，我是阮志达（学号：125000004），雒鸿大学信息技术专业 25CT111 班学生。专注融合 UI/UX 平面设计与视频剪辑审美，以及全栈网站开发、物联网嵌入式系统与 OpenCV 图像视觉技术，在实践中不断打磨完整可靠的技术产品。',
+        'about.personalQuote': '“不断学习，不断完善自我。”',
         'about.eduLabel': '教育背景',
         'about.eduHeading': '教育背景',
         'about.eduBullet1': '已完成黎贵敦－决胜学校的小学、初中及高中阶段课程，成绩良好。',
@@ -1174,7 +1210,8 @@
         'certs.langTitle': '外语等级证书',
         'certs.langDesc': '英语沟通及IT专业技术文档阅读理解认证。',
         'certs.viewBtn': '查看证明',
-        'projects.title': '代表项目',
+        'projects.title': '代表项目与专业技能',
+        'projects.subtitle': '汇总阮志达（LHU • 25CT111）在嵌入式物联网、AI 计算机视觉、全栈网站与 UI/UX 设计剪辑领域的代表实践项目。',
         'projects.filterAll': '全部',
         'projects.threeTitle': '3D 交互模型 (THREE.JS) — 拖动旋转视角',
         'projects.viewDetail': '详情与源码',
@@ -1378,7 +1415,7 @@
         id: 'autonomous-car',
         threeIndex: 0,
         categories: ['iot', 'ai'],
-        badge: 'IoT & Computer Vision',
+        badge: 'DỰ ÁN 01 • IOT & COMPUTER VISION',
         title: {
           vi: 'Xe ô tô tự hành chạy theo làn đường',
           en: 'Lane-Keeping Autonomous Car',
@@ -1438,7 +1475,7 @@ def pid_steer(error, prev_err, integral, kp=28.0, ki=0.4, kd=12.0):
         id: 'traffic-camera',
         threeIndex: 1,
         categories: ['ai', 'iot'],
-        badge: 'AI & Smart IoT',
+        badge: 'DỰ ÁN 02 • AI & SMART IOT',
         title: {
           vi: 'Hệ thống Camera phạt nguội thông minh',
           en: 'Smart Traffic Violation Camera',
@@ -1498,33 +1535,33 @@ def process_violation(frame, plate_box, ocr_reader, api_client):
         id: 'fullstack-web',
         threeIndex: 2,
         categories: ['web'],
-        badge: 'Website Fullstack',
+        badge: 'DỰ ÁN 03 • WEBSITE FULLSTACK',
         title: {
-          vi: 'Website Fullstack (Frontend & Backend)',
-          en: 'Fullstack Web Platform (FE & BE)',
-          zh: '全栈 Web 管理与数据平台'
+          vi: 'Hệ thống Web Fullstack & REST API Dashboard',
+          en: 'Fullstack Web & REST API Dashboard',
+          zh: '全栈 Web 管理与 REST API 平台'
         },
         summary: {
-          vi: 'Hệ thống website quản lý & hiển thị dữ liệu thời gian thực kết nối REST API, xác thực JWT và cơ sở dữ liệu quan hệ/NoSQL với giao diện responsive tối ưu.',
-          en: 'Fullstack web management & analytics dashboard integrating REST APIs, JWT authentication, and database persistence with responsive UI/UX.',
-          zh: '集成 REST API、JWT 身份认证与数据库持久化的全栈 Web 管理系统与实时数据仪表盘。'
+          vi: 'Nền tảng website quản lý dữ liệu theo thời gian thực gồm giao diện Frontend Responsive hiện đại kết nối Backend Node.js/Express chuẩn RESTful, xác thực JWT và lưu trữ cơ sở dữ liệu.',
+          en: 'Real-time data management platform connecting a responsive React/Tailwind frontend to a RESTful Node.js/Express backend with JWT auth and database persistence.',
+          zh: '集成响应式前端与 Node.js/Express RESTful 后端、JWT 身份认证与数据库持久化的实时管理平台。'
         },
         stack: ['React / Tailwind', 'Node.js / Express', 'REST API', 'MongoDB / SQL', 'JWT Auth'],
         highlights: {
           vi: [
-            'Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX và biểu đồ trực quan.',
-            'Backend Node.js/Express chuẩn RESTful với phân quyền JWT, validate dữ liệu và xử lý lỗi tập trung.',
-            'Đồng bộ dữ liệu CRUD tức thời với cơ sở dữ liệu và xuất báo cáo chuẩn.'
+            'Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX trên desktop & mobile.',
+            'Backend REST API bảo mật với JWT Auth, phân quyền và validate dữ liệu đầu vào.',
+            'Đồng bộ CRUD tức thời với cơ sở dữ liệu MongoDB / SQL và xuất báo cáo.'
           ],
           en: [
-            'Modular component-driven frontend with responsive grids and live state updates.',
-            'RESTful Node.js/Express backend featuring JWT auth, input validation, and clean middleware.',
-            'Real-time CRUD synchronization with database indexing and exportable reports.'
+            'Modular component-driven frontend with responsive grids across desktop & mobile.',
+            'RESTful backend featuring JWT auth, role checks, and input validation.',
+            'Real-time CRUD synchronization with MongoDB / SQL and report exports.'
           ],
           zh: [
-            '采用模块化组件架构打造响应式前端与数据可视化界面。',
-            'Node.js/Express 后端实现 JWT 鉴权、参数校验及规范化接口响应。',
-            '与数据库实时 CRUD 同步，支持高效检索与报表导出。'
+            '采用模块化组件架构打造全端响应式界面。',
+            'RESTful API 实现 JWT 鉴权、权限管理与校验中间件。',
+            '与 MongoDB / SQL 实时 CRUD 同步及报表导出。'
           ]
         },
         codeLang: 'javascript',
@@ -1551,6 +1588,50 @@ router.get('/records', async (req, res) => {
 });
 
 export default router;`
+      },
+      {
+        id: 'design-media',
+        threeIndex: 2,
+        categories: ['design'],
+        badge: 'DỰ ÁN 04 • THIẾT KẾ UI/UX & MEDIA',
+        title: {
+          vi: 'Hệ thống Thiết kế Giao diện & Dựng Video Truyền thông',
+          en: 'UI/UX Design System & Media Video Production',
+          zh: 'UI/UX 界面设计系统与影视媒体剪辑'
+        },
+        summary: {
+          vi: 'Thiết kế Prototype chuẩn UI/UX trên Figma với hệ thống Dark Mode hiện đại, kết hợp xử lý đồ họa Photoshop/Illustrator và dựng video bài giảng/sự kiện trên Premiere Pro & CapCut.',
+          en: 'Modern dark-mode UI/UX design system & interactive Figma prototypes combined with Photoshop/Illustrator graphics and Premiere Pro / CapCut video storytelling.',
+          zh: '在 Figma 中构建现代暗黑风 UI/UX 设计系统与可交互原型，结合 Photoshop/Illustrator 平面视觉及 Premiere Pro 视频剪辑。'
+        },
+        stack: ['Figma UI/UX', 'Photoshop / Ai', 'Premiere Pro', 'After Effects', 'CapCut'],
+        highlights: {
+          vi: [
+            'Xây dựng Wireframe, Design System 12 cột và nguyên mẫu tương tác trực quan trên Figma.',
+            'Thiết kế ấn phẩm truyền thông, banner và bộ nhận diện hình ảnh đồng bộ.',
+            'Cắt ghép video theo nhịp điệu âm thanh, Motion Graphics và Color Grading.'
+          ],
+          en: [
+            '12-column responsive Figma grid, design tokens, and interactive click-through prototypes.',
+            'Brand posters, social banners, and clean vector visual assets.',
+            'Rhythm-synced video editing, motion graphics titles, and cinematic color grading.'
+          ],
+          zh: [
+            '搭建 12 栏响应式 Figma 网格与可交互原型。',
+            '创作统一视觉规范的品牌海报与矢量图形素材。',
+            '结合节拍剪辑、动态字幕与专业调色输出高品质视频。'
+          ]
+        },
+        codeLang: 'javascript',
+        code: `// ChiDat.Nexus — UI Design Tokens & Motion Sequence Config
+export const DESIGN_TOKENS = {
+  theme: 'Midnight Navy & Charcoal',
+  surfaces: { bg: '#0B0F17', card: '#111724', tile: '#131926' },
+  accents: { primary: '#e09644', sky: '#38BDF8', emerald: '#34D399' },
+  typography: { ui: 'Be Vietnam Pro', mono: 'JetBrains Mono', display: 'Noto Serif' },
+  grid: { desktopCols: 12, mobileCols: 4, gutterPx: 24 },
+  videoPipeline: ['Premiere Pro Rough Cut', 'After Effects Motion', 'Lumetri Color Grade']
+};`
       }
     ];
 

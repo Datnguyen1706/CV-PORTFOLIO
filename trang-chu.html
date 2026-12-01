@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Chí Đạt — Trang chủ | Portfolio & CV</title>
+  <meta name="description" content="Trang chủ Portfolio & CV của Nguyễn Chí Đạt — Sinh viên CNTT Đại học Lạc Hồng (25CT111)." />
+
+  <!-- Google Fonts: Be Vietnam Pro, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            forest: {
+              950: '#0b0e17',
+              900: '#0f1626',
+              850: '#121f3d',
+              800: '#152957',
+              700: '#1d3673',
+            },
+            emerald: {
+              50: '#fdf8f2',
+              100: '#f5efe6',
+              200: '#ebd8be',
+              300: '#f3be7a',
+              400: '#e09644',
+              500: '#c9782b',
+              600: '#a85d1a',
+              700: '#9a5317',
+              800: '#102459',
+              900: '#0a183d',
+              950: '#071029',
+            },
+            emeraldGlow: {
+              600: '#a85d1a',
+              500: '#c9782b',
+              400: '#e09644',
+              300: '#f3be7a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #0c0d11;
+      --bg-canopy: #061b52;
+      --emerald-deep: #c9782b;
+      --emerald-core: #e09644;
+      --emerald-bright: #f3be7a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #f5efe6;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Midnight Royal Navy -> Warm Obsidian Charcoal Editorial Gradient */
+    .forest-bg-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(ellipse 65% 65% at 12% 35%, rgba(12, 47, 138, 0.55), transparent 68%),
+        radial-gradient(ellipse 50% 50% at 88% 75%, rgba(201, 120, 43, 0.12), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 10%, rgba(25, 65, 165, 0.28), transparent 68%),
+        linear-gradient(112deg, #04184b 0%, #081e54 34%, #0d121d 68%, #101012 100%);
+    }
+
+    /* Interactive HTML5 Canvas */
+    #forest-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    /* Main Content sits above canvas */
+    #main-app {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Midnight Navy-Charcoal Glassmorphism Card */
+    .forest-glass {
+      background: linear-gradient(145deg, rgba(13, 27, 62, 0.62), rgba(14, 15, 20, 0.78));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(224, 150, 68, 0.22);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.55),
+        0 0 24px -8px rgba(30, 64, 175, 0.25),
+        inset 0 1px 0 rgba(245, 239, 230, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .forest-glass:hover {
+      border-color: rgba(243, 190, 122, 0.45);
+      box-shadow:
+        0 18px 38px -10px rgba(0, 0, 0, 0.65),
+        0 0 32px -6px rgba(224, 150, 68, 0.22),
+        inset 0 1px 0 rgba(245, 239, 230, 0.20);
+    }
+
+    .forest-pill {
+      background: rgba(11, 18, 36, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(224, 150, 68, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.50), 0 0 22px rgba(12, 47, 138, 0.25);
+    }
+
+    /* Champagne Ivory -> Warm Gold Headline Gradient */
+    .text-emerald-gradient {
+      background: linear-gradient(135deg, #fffaf3 0%, #f5efe6 48%, #e09644 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b3473;
+      border-radius: 999px;
+      border: 2px solid #0c0d11;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e09644;
+    }
+
+    /* Preloader Animations */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(112deg, #04184b 0%, #0a142c 52%, #101012 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* 3D Lanyard Card Flip & Perspective */
+    .lanyard-perspective {
+      perspective: 1400px;
+    }
+    .lanyard-pendulum {
+      transform-origin: top center;
+      will-change: transform;
+    }
+    .id-card-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .id-card-wrapper.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .id-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .id-card-back {
+      transform: rotateY(180deg);
+    }
+    .lanyard-weave {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(245, 239, 230, 0.07) 0px, rgba(245, 239, 230, 0.07) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(4, 24, 75, 0.45) 0px, rgba(4, 24, 75, 0.45) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #061b52 0%, #0d2b73 48%, #071945 100%);
+    }
+    .id-card-holo {
+      background: linear-gradient(
+        118deg,
+        transparent 20%,
+        rgba(243, 190, 122, 0.14) 36%,
+        rgba(245, 239, 230, 0.22) 45%,
+        rgba(96, 165, 250, 0.14) 52%,
+        rgba(224, 150, 68, 0.14) 60%,
+        transparent 76%
+      );
+      background-size: 220% 220%;
+      mix-blend-mode: screen;
+      transition: background-position 0.12s ease-out;
+    }
+
+    /* Spotlight Mask Hover */
+    .spotlight-stage {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .spotlight-secret-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: circle(0px at 50% 50%);
+      transition: clip-path 0.08s linear;
+      pointer-events: none;
+    }
+    .spotlight-lens {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      border: 2px solid #e09644;
+      box-shadow:
+        0 0 28px rgba(224, 150, 68, 0.65),
+        inset 0 0 24px rgba(30, 64, 175, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .spotlight-stage.is-active .spotlight-lens {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Sound Visualizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-active .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-active .eq-bar-2 { animation: eqBar 0.5s ease-in-out 0.15s infinite; }
+    .eq-active .eq-bar-3 { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+
+    /* Skill progress bar shimmer */
+    .skill-bar-fill {
+      background: linear-gradient(90deg, #1d4ed8, #c9782b, #f3be7a);
+      box-shadow: 0 0 12px rgba(224, 150, 68, 0.45);
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(8, 12, 24, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* CV Studio A4 Sheet */
+    .cv-a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      background: #ffffff;
+      color: #0f172a;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (max-width: 860px) {
+      .cv-a4-scale-wrap {
+        transform-origin: top center;
+        transform: scale(0.46);
+        margin-bottom: -155mm;
+      }
+    }
+    @media (min-width: 861px) and (max-width: 1120px) {
+      .cv-a4-scale-wrap {
+        transform-origin: top center;
+        transform: scale(0.75);
+        margin-bottom: -70mm;
+      }
+    }
+
+    /* PRINT STYLES — STRICT SINGLE A4 PAGE PDF EXPORT */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .forest-bg-aura,
+      #forest-canvas,
+      #preloader,
+      #main-app,
+      #project-modal,
+      #cert-modal,
+      #toast-container,
+      #cv-toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      #cv-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      #cv-modal-scroll {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      .cv-a4-scale-wrap {
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .cv-a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        overflow: hidden !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Deep Midnight Aura Background -->
+  <div class="forest-bg-aura"></div>
+
+  <!-- Interactive HTML5 Canvas: Falling Petals + Click-to-Grow Branching Trees + Light Ripples -->
+  <canvas id="forest-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Content Wrapper (Google Sites Embed Ready) -->
+  <div id="main-app">
+    <!-- Inline Control Bar (Designed for Google Sites Embed — No Fixed Overlap) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-1 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full forest-pill text-[11px] text-emerald-200/85">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-emerald-300 font-semibold">Trang chủ • Home</span>
+        <span class="hidden md:inline text-emerald-100/50">•</span>
+        <span class="hidden md:inline" data-i18n="canvas.hint">Nhấp vào nền tối để trồng cây xanh phát sáng</span>
+        <button type="button" onclick="clearCanvasTrees()" class="ml-1 font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 transition" data-i18n="canvas.clear">Dọn</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-forest-950/90 border border-emerald-500/25 rounded-full p-0.5 text-[11px] font-mono">
+          <button type="button" onclick="setLanguage('vi')" data-lang-btn="vi" class="lang-btn px-2 py-1 rounded-full transition font-semibold bg-emerald-500 text-forest-950">VI</button>
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200">EN</button>
+          <button type="button" onclick="setLanguage('zh')" data-lang-btn="zh" class="lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200">中文</button>
+        </div>
+
+        <!-- Web Audio Toggle -->
+        <button type="button" id="audio-toggle-btn" onclick="toggleAmbientAudio()" title="Ambient Forest Sound"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 hover:border-emerald-400/70 text-emerald-300 transition text-xs">
+          <div id="audio-eq" class="flex items-end gap-0.5 h-3.5 w-3.5 justify-center">
+            <span class="eq-bar-1 w-0.5 h-1.5 bg-emerald-400 rounded-full"></span>
+            <span class="eq-bar-2 w-0.5 h-2.5 bg-emerald-400 rounded-full"></span>
+            <span class="eq-bar-3 w-0.5 h-1 bg-emerald-400 rounded-full"></span>
+          </div>
+          <span id="audio-label" class="hidden sm:inline font-mono text-[11px]" data-i18n="nav.soundOff">Âm thanh</span>
+        </button>
+        <button type="button" onclick="openCVModal()"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-forest-950 font-semibold text-xs shadow-[0_0_18px_rgba(34,197,94,0.45)] transition">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span data-i18n="nav.cv">CV Studio</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 1: HERO & 3D LANYARD STUDENT ID CARD
+    ========================================================== -->
+    <section id="hero" class="relative flex items-center py-8 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Intro -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full forest-glass text-xs font-mono text-emerald-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="hero.badge">Sinh viên CNTT • Đại học Lạc Hồng • Lớp 25CT111</span>
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base font-medium text-emerald-300/90 tracking-wide" data-i18n="hero.greeting">Xin chào, tôi là</p>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-emerald-gradient">
+              Nguyễn Chí Đạt
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role1">Thiết kế UI/UX &amp; Đồ họa</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role2">Dựng Video</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium" data-i18n="hero.role3">Lập trình Fullstack &amp; IoT</span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-emerald-100/75 max-w-2xl leading-relaxed" data-i18n="hero.desc">
+            Kết hợp tư duy thẩm mỹ của Thiết kế &amp; Dựng video cùng nền tảng kỹ thuật Lập trình Web Fullstack, Trí tuệ nhân tạo (Computer Vision) và Hệ thống nhúng IoT để tạo ra các sản phẩm công nghệ thực tiễn, mượt mà và giàu tính sáng tạo.
+          </p>
+
+          <!-- Action CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="du-an.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-forest-950 font-bold text-sm shadow-[0_0_25px_rgba(34,197,94,0.4)] transition transform hover:-translate-y-0.5">
+              <span data-i18n="hero.ctaProjects">Khám phá Dự án</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <button type="button" onclick="openCVModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl forest-glass text-emerald-200 hover:text-white font-semibold text-sm transition transform hover:-translate-y-0.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="hero.ctaCV">Mở CV Studio (A4)</span>
+            </button>
+          </div>
+
+          <!-- Social & Quick Identity Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>github.com/Datnguyen1706</span>
+            </a>
+
+            <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">ZALO</span>
+              <span>0773 903 913</span>
+            </a>
+
+            <a href="mailto:lenguyenthanhdat356@gmail.com"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>lenguyenthanhdat356@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Upgraded 3D Spring-Pendulum Lanyard Student ID Card -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+          <div id="lanyard-stage" class="lanyard-perspective relative w-full max-w-[356px] flex flex-col items-center select-none pt-2 pb-4">
+            <!-- Top Anchor Pin / Grommet -->
+            <div class="relative z-30 flex flex-col items-center">
+              <div class="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-300 via-emerald-500 to-emerald-800 shadow-[0_0_18px_rgba(224,150,68,0.6)] border-2 border-forest-950 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-white/90"></div>
+              </div>
+            </div>
+
+            <!-- Pendulum Group (Elastic spring + drag physics) -->
+            <div id="lanyard-pendulum" class="lanyard-pendulum relative flex flex-col items-center w-full -mt-1.5 cursor-grab active:cursor-grabbing">
+              <!-- Woven Lanyard Strap + Organic Botanical Pine Sprigs -->
+              <div class="relative w-16 h-24 flex items-center justify-center">
+                <div class="w-7 h-full lanyard-weave border-x border-emerald-300/40 shadow-lg flex items-center justify-center overflow-hidden relative rounded-b-sm">
+                  <div class="absolute inset-y-0 left-0.5 w-px border-l border-dashed border-emerald-200/35"></div>
+                  <div class="absolute inset-y-0 right-0.5 w-px border-r border-dashed border-emerald-200/35"></div>
+                  <span class="font-mono text-[8px] tracking-[0.26em] text-emerald-100/90 -rotate-90 whitespace-nowrap font-bold">LHU • 25CT111</span>
+                </div>
+
+                <!-- Left Botanical Laurel Garland on Strap -->
+                <svg class="absolute -left-5 top-1 w-11 h-22 pointer-events-none" viewBox="0 0 64 128" fill="none">
+                  <defs>
+                    <linearGradient id="pineLeafL" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f3be7a"/>
+                      <stop offset="55%" stop-color="#c9782b"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M44 12 C28 16, 18 28, 12 42" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M42 14 C30 8, 18 10, 10 18 C20 19, 32 18, 42 14 Z" fill="url(#pineLeafL)"/>
+                  <path d="M35 23 C22 20, 12 24, 5 33 C16 32, 26 29, 35 23 Z" fill="url(#pineLeafL)" opacity="0.9"/>
+                  <path d="M43 52 C26 54, 15 66, 10 82" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M41 54 C28 47, 16 50, 8 59 C19 60, 31 58, 41 54 Z" fill="url(#pineLeafL)"/>
+                  <path d="M34 64 C21 63, 11 69, 4 79 C15 77, 25 72, 34 64 Z" fill="url(#pineLeafL)" opacity="0.88"/>
+                  <path d="M43 92 C28 95, 18 104, 14 116" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M42 93 C30 87, 19 90, 12 98 C22 98, 33 96, 42 93 Z" fill="url(#pineLeafL)"/>
+                  <circle cx="38" cy="18" r="2.2" fill="#f5efe6"/>
+                  <circle cx="37" cy="58" r="2.2" fill="#f5efe6"/>
+                </svg>
+
+                <!-- Right Botanical Laurel Garland on Strap -->
+                <svg class="absolute -right-5 top-2 w-11 h-22 pointer-events-none" viewBox="0 0 64 128" fill="none">
+                  <defs>
+                    <linearGradient id="pineLeafR" x1="1" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f3be7a"/>
+                      <stop offset="55%" stop-color="#c9782b"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M20 18 C36 22, 46 34, 52 48" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M22 20 C34 14, 46 16, 54 24 C44 25, 32 24, 22 20 Z" fill="url(#pineLeafR)"/>
+                  <path d="M29 29 C42 26, 52 30, 59 39 C48 38, 38 35, 29 29 Z" fill="url(#pineLeafR)" opacity="0.9"/>
+                  <path d="M21 60 C38 62, 49 74, 54 90" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M23 62 C36 55, 48 58, 56 67 C45 68, 33 66, 23 62 Z" fill="url(#pineLeafR)"/>
+                  <path d="M30 72 C43 71, 53 77, 60 87 C49 85, 39 80, 30 72 Z" fill="url(#pineLeafR)" opacity="0.88"/>
+                  <circle cx="26" cy="24" r="2.2" fill="#f5efe6"/>
+                  <circle cx="27" cy="66" r="2.2" fill="#f5efe6"/>
+                </svg>
+              </div>
+
+              <!-- Brushed Titanium Swivel Carabiner & Clip -->
+              <div class="relative z-20 flex flex-col items-center -mt-1.5">
+                <div class="w-8 h-3 rounded-t-md bg-gradient-to-b from-slate-200 via-slate-400 to-slate-500 border border-white/40 shadow-sm"></div>
+                <div class="w-4 h-2.5 rounded-full bg-gradient-to-b from-slate-400 to-slate-700 border border-slate-300/50 -mt-0.5"></div>
+                <div class="w-11 h-5 rounded-md bg-gradient-to-b from-slate-200 via-slate-300 to-slate-500 border border-white/60 shadow-lg -mt-0.5 flex items-center justify-center">
+                  <div class="w-6 h-1.5 rounded-full bg-slate-800/90 shadow-inner"></div>
+                </div>
+              </div>
+
+              <!-- Card Frame + Organic Layered Pine/Laurel Wreath -->
+              <div class="relative w-[300px] sm:w-[318px] h-[438px] -mt-2">
+                <!-- Organic Layered Boughs Wrapping Corners & Edges -->
+                <svg class="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none z-20 drop-shadow-[0_4px_10px_rgba(4,10,24,0.55)]" viewBox="0 0 380 500" fill="none">
+                  <defs>
+                    <linearGradient id="boughGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f3be7a"/>
+                      <stop offset="55%" stop-color="#c9782b"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                    <linearGradient id="boughDark" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#60a5fa"/>
+                      <stop offset="100%" stop-color="#0f255e"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Top-Left Bough -->
+                  <g>
+                    <path d="M36 68 Q34 26 98 22" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M36 62 C20 56, 10 66, 8 78 C20 75, 29 70, 36 62 Z" fill="url(#boughDark)"/>
+                    <path d="M36 52 C18 42, 8 46, 5 57 C17 57, 28 55, 36 52 Z" fill="url(#boughGrad)"/>
+                    <path d="M40 38 C22 25, 11 26, 7 36 C19 39, 30 40, 40 38 Z" fill="url(#boughGrad)"/>
+                    <path d="M50 28 C38 11, 26 8, 18 16 C29 22, 40 26, 50 28 Z" fill="url(#boughDark)"/>
+                    <path d="M64 24 C56 7, 46 3, 36 9 C45 17, 54 22, 64 24 Z" fill="url(#boughGrad)"/>
+                    <path d="M80 22 C78 7, 69 3, 60 7 C66 15, 73 20, 80 22 Z" fill="url(#boughDark)"/>
+                    <path d="M96 22 C96 10, 89 6, 81 9 C86 16, 91 20, 96 22 Z" fill="url(#boughGrad)"/>
+                    <circle cx="42" cy="34" r="3" fill="#f5efe6"/>
+                    <circle cx="58" cy="25" r="2.2" fill="#f3be7a"/>
+                  </g>
+
+                  <!-- Top-Right Bough -->
+                  <g>
+                    <path d="M344 68 Q346 26 282 22" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M344 62 C360 56, 370 66, 372 78 C360 75, 351 70, 344 62 Z" fill="url(#boughDark)"/>
+                    <path d="M344 52 C362 42, 372 46, 375 57 C363 57, 352 55, 344 52 Z" fill="url(#boughGrad)"/>
+                    <path d="M340 38 C358 25, 369 26, 373 36 C361 39, 350 40, 340 38 Z" fill="url(#boughGrad)"/>
+                    <path d="M330 28 C342 11, 354 8, 362 16 C351 22, 340 26, 330 28 Z" fill="url(#boughDark)"/>
+                    <path d="M316 24 C324 7, 334 3, 344 9 C335 17, 326 22, 316 24 Z" fill="url(#boughGrad)"/>
+                    <path d="M300 22 C302 7, 311 3, 320 7 C314 15, 307 20, 300 22 Z" fill="url(#boughDark)"/>
+                    <path d="M284 22 C284 10, 291 6, 299 9 C294 16, 289 20, 284 22 Z" fill="url(#boughGrad)"/>
+                    <circle cx="338" cy="34" r="3" fill="#f5efe6"/>
+                    <circle cx="322" cy="25" r="2.2" fill="#f3be7a"/>
+                  </g>
+
+                  <!-- Side Accent Sprigs -->
+                  <g>
+                    <path d="M29 225 C14 218, 7 224, 5 234 C15 233, 22 230, 29 225 Z" fill="url(#boughGrad)" opacity="0.9"/>
+                    <path d="M29 240 C15 242, 9 250, 10 260 C18 255, 24 248, 29 240 Z" fill="url(#boughDark)" opacity="0.9"/>
+                    <path d="M351 225 C366 218, 373 224, 375 234 C365 233, 358 230, 351 225 Z" fill="url(#boughGrad)" opacity="0.9"/>
+                    <path d="M351 240 C365 242, 371 250, 370 260 C362 255, 356 248, 351 240 Z" fill="url(#boughDark)" opacity="0.9"/>
+                  </g>
+
+                  <!-- Bottom-Left Wreath -->
+                  <g>
+                    <path d="M36 426 Q34 472 110 478" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M36 432 C20 436, 10 426, 8 414 C20 417, 29 423, 36 432 Z" fill="url(#boughDark)"/>
+                    <path d="M36 446 C18 452, 8 446, 6 434 C18 436, 28 441, 36 446 Z" fill="url(#boughGrad)"/>
+                    <path d="M43 460 C24 472, 13 470, 9 459 C21 457, 32 457, 43 460 Z" fill="url(#boughGrad)"/>
+                    <path d="M56 470 C42 486, 30 488, 22 480 C34 474, 45 471, 56 470 Z" fill="url(#boughDark)"/>
+                    <path d="M74 475 C64 491, 53 494, 44 488 C55 480, 64 476, 74 475 Z" fill="url(#boughGrad)"/>
+                    <path d="M92 477 C86 492, 77 495, 69 490 C77 483, 85 478, 92 477 Z" fill="url(#boughDark)"/>
+                    <circle cx="44" cy="462" r="3" fill="#f5efe6"/>
+                    <circle cx="66" cy="474" r="2.2" fill="#f3be7a"/>
+                  </g>
+
+                  <!-- Bottom-Right Wreath -->
+                  <g>
+                    <path d="M344 426 Q346 472 270 478" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M344 432 C360 436, 370 426, 372 414 C360 417, 351 423, 344 432 Z" fill="url(#boughDark)"/>
+                    <path d="M344 446 C362 452, 372 446, 374 434 C362 436, 352 441, 344 446 Z" fill="url(#boughGrad)"/>
+                    <path d="M337 460 C356 472, 367 470, 371 459 C359 457, 348 457, 337 460 Z" fill="url(#boughGrad)"/>
+                    <path d="M324 470 C338 486, 350 488, 358 480 C346 474, 335 471, 324 470 Z" fill="url(#boughDark)"/>
+                    <path d="M306 475 C316 491, 327 494, 336 488 C325 480, 316 476, 306 475 Z" fill="url(#boughGrad)"/>
+                    <path d="M288 477 C294 492, 303 495, 311 490 C303 483, 295 478, 288 477 Z" fill="url(#boughDark)"/>
+                    <circle cx="336" cy="462" r="3" fill="#f5efe6"/>
+                    <circle cx="314" cy="474" r="2.2" fill="#f3be7a"/>
+                  </g>
+                </svg>
+
+                <!-- 3D Flippable & Hover-Tilting Card Container -->
+                <div id="id-card-tilt" class="w-full h-full transition-transform duration-150 ease-out" style="transform-style: preserve-3d;">
+                  <div id="id-card-flip" class="id-card-wrapper relative w-full h-full rounded-[22px]">
+                    <!-- CARD FRONT -->
+                    <div class="id-card-face absolute inset-0 rounded-[22px] forest-glass border-2 border-emerald-300/45 overflow-hidden flex flex-col justify-between p-5 shadow-[0_22px_50px_rgba(4,20,13,0.65)]">
+                      <!-- Iridescent Holographic Shimmer & Specular Glare -->
+                      <div id="id-card-holo" class="id-card-holo absolute inset-0 pointer-events-none z-10"></div>
+                      <div id="id-card-glare" class="absolute inset-0 pointer-events-none opacity-35 transition-opacity z-10" style="background: radial-gradient(circle at 50% 20%, rgba(167, 243, 208, 0.4), transparent 60%);"></div>
+
+                      <!-- Top Slot Punch + University Header -->
+                      <div class="relative z-20 space-y-2.5 border-b border-emerald-300/20 pb-3">
+                        <div class="w-14 h-2.5 mx-auto rounded-full bg-forest-950/90 border border-emerald-300/35 shadow-inner -mt-1"></div>
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400/30 to-emerald-700/40 border border-emerald-300/50 flex items-center justify-center font-mono text-[10px] font-extrabold text-emerald-200 shadow-inner">
+                              LHU
+                            </div>
+                            <div>
+                              <p class="font-mono text-[9px] tracking-[0.18em] uppercase text-emerald-300 font-bold">LAC HONG UNIVERSITY</p>
+                              <p class="text-[11px] font-semibold text-white" data-i18n="card.cardTitle">THẺ SINH VIÊN • STUDENT ID</p>
+                            </div>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 font-mono text-[8.5px] text-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            ACTIVE
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Smart Chip + Portrait + Student Info -->
+                      <div class="relative z-20 flex flex-col items-center text-center my-1">
+                        <div class="w-full flex items-center justify-between px-1 mb-1">
+                          <!-- Metallic Smart Chip SVG -->
+                          <svg class="w-8 h-6 text-amber-200/90 drop-shadow" viewBox="0 0 36 26" fill="none">
+                            <rect x="1" y="1" width="34" height="24" rx="4" fill="url(#chipGrad)" stroke="rgba(255,255,255,0.45)"/>
+                            <defs>
+                              <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#fef3c7"/>
+                              </linearGradient>
+                            </defs>
+                            <path d="M12 1V25M24 1V25M1 9H12M24 9H35M1 17H12M24 17H35" stroke="rgba(120,53,15,0.6)" stroke-width="1"/>
+                          </svg>
+                          <!-- Contactless NFC Waves -->
+                          <svg class="w-5 h-5 text-emerald-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/>
+                            <path d="M12 17A7.5 7.5 0 0 1 12 7"/>
+                            <path d="M15.5 19.5A11 11 0 0 1 15.5 4.5"/>
+                          </svg>
+                        </div>
+
+                        <div class="relative w-24 h-28 rounded-2xl overflow-hidden border-2 border-emerald-300/70 shadow-[0_0_24px_rgba(74,222,128,0.35)] mb-2.5">
+                          <img data-avatar alt="Nguyễn Chí Đạt" class="w-full h-full object-cover object-top" />
+                          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950/95 via-forest-950/60 to-transparent py-1">
+                            <span class="font-mono text-[8.5px] text-emerald-200 font-bold tracking-wider">25CT111</span>
+                          </div>
+                        </div>
+                        <h2 class="text-lg font-extrabold tracking-wide text-white leading-tight">NGUYỄN CHÍ ĐẠT</h2>
+                        <div class="inline-flex items-center gap-2 mt-1 px-3 py-0.5 rounded-full bg-forest-950/75 border border-emerald-300/30 font-mono text-[11px] text-emerald-300 font-bold">
+                          <span>MSSV: 125000004</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-100/85 mt-1" data-i18n="card.major">Ngành Công nghệ Thông tin</p>
+                      </div>
+
+                      <!-- Role Badges + Realistic Barcode + Flip Pill -->
+                      <div class="relative z-20 space-y-2 pt-2 border-t border-emerald-300/20">
+                        <div class="flex flex-wrap justify-center gap-1">
+                          <span class="px-2 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-300/30 font-mono text-[8.5px] text-emerald-200">Fullstack</span>
+                          <span class="px-2 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-300/30 font-mono text-[8.5px] text-emerald-200">IoT / CV</span>
+                          <span class="px-2 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-300/30 font-mono text-[8.5px] text-emerald-200">Design &amp; Video</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-0.5">
+                          <!-- Crisp SVG Barcode -->
+                          <svg class="h-5 w-28 text-emerald-200/80" viewBox="0 0 112 20" fill="currentColor">
+                            <rect x="0" y="0" width="2" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="7" y="0" width="3" height="20"/><rect x="12" y="0" width="1" height="20"/>
+                            <rect x="15" y="0" width="2" height="20"/><rect x="20" y="0" width="3" height="20"/><rect x="25" y="0" width="1" height="20"/><rect x="28" y="0" width="2" height="20"/>
+                            <rect x="33" y="0" width="1" height="20"/><rect x="36" y="0" width="3" height="20"/><rect x="41" y="0" width="2" height="20"/><rect x="46" y="0" width="1" height="20"/>
+                            <rect x="50" y="0" width="3" height="20"/><rect x="55" y="0" width="1" height="20"/><rect x="58" y="0" width="2" height="20"/><rect x="63" y="0" width="3" height="20"/>
+                            <rect x="68" y="0" width="1" height="20"/><rect x="72" y="0" width="2" height="20"/><rect x="76" y="0" width="1" height="20"/><rect x="80" y="0" width="3" height="20"/>
+                            <rect x="85" y="0" width="2" height="20"/><rect x="90" y="0" width="1" height="20"/><rect x="94" y="0" width="2" height="20"/><rect x="98" y="0" width="3" height="20"/>
+                            <rect x="104" y="0" width="1" height="20"/><rect x="107" y="0" width="3" height="20"/>
+                          </svg>
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-[10px] font-mono text-emerald-200">
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span data-i18n="card.flipHint">Bấm lật</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- CARD BACK -->
+                    <div class="id-card-face id-card-back absolute inset-0 rounded-[22px] forest-glass border-2 border-emerald-300/45 overflow-hidden flex flex-col justify-between shadow-[0_22px_50px_rgba(4,20,13,0.65)]">
+                      <!-- Slot punch + Magnetic Security Stripe -->
+                      <div>
+                        <div class="pt-3 pb-2 px-5 flex items-center justify-between">
+                          <span class="font-mono text-[9.5px] tracking-widest uppercase text-emerald-300 font-bold" data-i18n="card.backHeader">THÔNG TIN XÁC THỰC</span>
+                          <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 font-mono text-[8.5px] text-emerald-200">VERIFIED • LHU</span>
+                        </div>
+                        <div class="w-full h-7 bg-gradient-to-r from-[#04140d] via-[#0d3b26] to-[#04140d] border-y border-emerald-300/20 flex items-center justify-center overflow-hidden">
+                          <span class="font-mono text-[7.5px] tracking-[0.35em] text-emerald-300/40 uppercase whitespace-nowrap">LHU DIGITAL STUDENT PASS • 125000004 • 25CT111</span>
+                        </div>
+                      </div>
+
+                      <!-- Back Details -->
+                      <div class="px-5 py-2 space-y-2.5 text-xs my-auto">
+                        <div class="p-3 rounded-xl bg-forest-950/75 border border-emerald-400/25 space-y-1.5 font-mono text-[11px]">
+                          <div class="flex justify-between">
+                            <span class="text-emerald-200/70" data-i18n="card.lblStudent">Sinh viên:</span>
+                            <span class="text-white font-semibold">Nguyễn Chí Đạt</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-emerald-200/70">MSSV:</span>
+                            <span class="text-emerald-300 font-bold">125000004</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-emerald-200/70" data-i18n="card.lblClass">Lớp:</span>
+                            <span class="text-white">25CT111</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-emerald-200/70">Zalo / Tel:</span>
+                            <span class="text-white">0773 903 913</span>
+                          </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-forest-950/75 border border-emerald-400/25 space-y-1">
+                          <p class="font-mono text-[9.5px] text-emerald-300 uppercase" data-i18n="card.focusTitle">Định hướng chuyên môn</p>
+                          <p class="text-[10.5px] text-emerald-100/90 leading-relaxed" data-i18n="card.focusBody">
+                            UI/UX &amp; Graphic Design • Video Editing • Fullstack Web • IoT &amp; Computer Vision.
+                          </p>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-400/12 border border-emerald-300/30">
+                          <div class="text-[9.5px] font-mono text-emerald-100/90 space-y-0.5 min-w-0">
+                            <p class="truncate">github.com/Datnguyen1706</p>
+                            <p class="truncate text-emerald-300">lenguyenthanhdat356@gmail.com</p>
+                            <!-- Stylized Handwritten Vector Signature -->
+                            <div class="pt-1 flex items-center gap-1.5">
+                              <span class="text-[8px] text-emerald-200/60">SIGN:</span>
+                              <svg class="h-4 w-20 text-emerald-200" viewBox="0 0 90 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 16 C10 4, 14 19, 19 10 C22 5, 25 18, 30 12 C34 8, 38 15, 44 9 C50 3, 52 19, 60 11 C65 7, 72 13, 85 10"/>
+                              </svg>
+                            </div>
+                          </div>
+                          <!-- Detailed Matrix QR SVG -->
+                          <svg class="w-12 h-12 text-emerald-200 shrink-0 bg-forest-950/60 p-1 rounded-lg border border-emerald-300/25" viewBox="0 0 36 36" fill="currentColor">
+                            <rect x="2" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="5" y="5" width="4" height="4"/>
+                            <rect x="24" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="27" y="5" width="4" height="4"/>
+                            <rect x="2" y="24" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="5" y="27" width="4" height="4"/>
+                            <rect x="15" y="3" width="3" height="3"/><rect x="19" y="6" width="3" height="3"/>
+                            <rect x="14" y="12" width="5" height="5"/><rect x="21" y="14" width="3" height="4"/>
+                            <rect x="4" y="15" width="4" height="3"/><rect x="10" y="18" width="3" height="3"/>
+                            <rect x="26" y="16" width="4" height="3"/><rect x="15" y="22" width="4" height="4"/>
+                            <rect x="21" y="23" width="3" height="5"/><rect x="27" y="23" width="6" height="4"/>
+                            <rect x="16" y="29" width="6" height="3"/><rect x="26" y="29" width="7" height="4"/>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="px-5 pb-4 pt-2 flex items-center justify-between border-t border-emerald-300/20 text-[10px] font-mono text-emerald-300">
+                        <span>LAC HONG UNIVERSITY</span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30">
+                          <span data-i18n="card.flipHint">Bấm lật</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 font-mono text-[11px] text-emerald-200/80 text-center" data-i18n="card.interactHint">Di chuột để nghiêng 3D • Kéo thả dây đeo • Nhấp thẻ để lật</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="border-t border-emerald-500/15 py-8 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
+      <div class="font-mono">
+        © 2026 <span class="text-emerald-300 font-semibold">Nguyễn Chí Đạt</span> • LHU 25CT111 • MSSV 125000004
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openCVModal()" class="text-emerald-400 hover:text-emerald-300 font-semibold transition" data-i18n="nav.cv">CV Studio</button>
+        <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">GitHub</a>
+        <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Zalo</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CV STUDIO (A4 MODERN 2-COL & ATS CLASSIC + PRINT PDF)
+  ========================================================== -->
+  <div id="cv-modal" class="fixed inset-0 z-[85] hidden flex-col modal-backdrop">
+    <!-- Toolbar -->
+    <div id="cv-toolbar" class="no-print flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-3 bg-forest-950/95 border-b border-emerald-500/25">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-bold text-emerald-400">CV STUDIO • A4</span>
+        <div class="flex items-center bg-forest-900 border border-emerald-500/30 rounded-full p-0.5 text-xs">
+          <button type="button" onclick="setCVLayout('modern')" id="cv-btn-modern" class="px-3 py-1 rounded-full bg-emerald-500 text-forest-950 font-bold transition">Modern 2-Col</button>
+          <button type="button" onclick="setCVLayout('ats')" id="cv-btn-ats" class="px-3 py-1 rounded-full text-emerald-200 hover:text-white transition">ATS Classic</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="printCV()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-forest-950 font-bold text-xs shadow-[0_0_15px_rgba(34,197,94,0.4)] transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span data-i18n="cv.printBtn">Xuất PDF 1 trang A4</span>
+        </button>
+        <button type="button" onclick="closeCVModal()" class="w-8 h-8 rounded-full bg-forest-900 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-forest-950 flex items-center justify-center transition">✕</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Preview Canvas -->
+    <div id="cv-modal-scroll" class="flex-1 overflow-y-auto py-6 px-3 flex justify-center items-start">
+      <div class="cv-a4-scale-wrap">
+        <div id="cv-print-sheet" class="cv-a4-sheet font-sans">
+          <!-- Rendered dynamically by renderCVSheet() -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Avatar URL (uses local repo file when hosted, automatically falls back to GitHub Raw inside Google Sites Embed Code)
+    const AVATAR_LOCAL = "./assets/avatar.jpg";
+    const AVATAR_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/avatar.jpg";
+    const AVATAR_SRC = (window.location.hostname.includes('googleusercontent.com') || window.location.protocol === 'about:' || window.location.protocol === 'data:')
+      ? AVATAR_CDN
+      : AVATAR_LOCAL;
+
+    function hydrateAvatars() {
+      document.querySelectorAll('img[data-avatar]').forEach(img => {
+        img.decoding = 'async';
+        img.onerror = function() {
+          if (this.src !== AVATAR_CDN) {
+            this.onerror = null;
+            this.src = AVATAR_CDN;
+          }
+        };
+        img.src = AVATAR_SRC;
+      });
+    }
+
+    // =========================================================
+    // 1. MULTILINGUAL DICTIONARY (VI | EN | 中文)
+    // =========================================================
+    let currentLang = 'vi';
+
+    const I18N = {
+      vi: {
+        'preloader.loading': 'Đang ươm mầm khu rừng số...',
+        'nav.home': 'Trang chủ',
+        'nav.about': 'Giới thiệu',
+        'nav.skills': 'Kỹ năng',
+        'nav.projects': 'Dự án',
+        'nav.experience': 'Kinh nghiệm',
+        'nav.philosophy': 'Triết lý sống',
+        'nav.contact': 'Liên hệ',
+        'exp.title': 'Kinh nghiệm thực tế & Chuyên môn',
+        'exp.sub': 'Tích lũy kinh nghiệm thực chiến qua quá trình học tập, nghiên cứu lab IoT, lập trình phần mềm và thiết kế truyền thông tại Đại học Lạc Hồng.',
+        'philo.title': 'Triết lý sống & Quan điểm',
+        'nav.soundOff': 'Âm thanh',
+        'nav.soundOn': 'Đang phát',
+        'nav.cv': 'CV Studio',
+        'canvas.hint': 'Nhấp vào nền tối để trồng cây xanh phát sáng',
+        'canvas.clear': 'Dọn',
+        'hero.badge': 'Sinh viên CNTT • Đại học Lạc Hồng • Lớp 25CT111',
+        'hero.greeting': 'Xin chào, tôi là',
+        'hero.role1': 'Thiết kế UI/UX & Đồ họa',
+        'hero.role2': 'Dựng Video',
+        'hero.role3': 'Lập trình Fullstack & IoT',
+        'hero.desc': 'Kết hợp tư duy thẩm mỹ của Thiết kế & Dựng video cùng nền tảng kỹ thuật Lập trình Web Fullstack, Trí tuệ nhân tạo (Computer Vision) và Hệ thống nhúng IoT để tạo ra các sản phẩm công nghệ thực tiễn, mượt mà và giàu tính sáng tạo.',
+        'hero.ctaProjects': 'Khám phá Dự án',
+        'hero.ctaCV': 'Mở CV Studio (A4)',
+        'card.cardTitle': 'THẺ SINH VIÊN • STUDENT ID',
+        'card.major': 'Ngành Công nghệ Thông tin',
+        'card.flipHint': 'Bấm lật',
+        'card.backHeader': 'THÔNG TIN XÁC THỰC',
+        'card.lblStudent': 'Sinh viên:',
+        'card.lblClass': 'Lớp:',
+        'card.focusTitle': 'Định hướng chuyên môn',
+        'card.focusBody': 'Thiết kế UI/UX & Đồ họa • Dựng video • Lập trình Website Fullstack • IoT & Xử lý hình ảnh.',
+        'card.interactHint': 'Di chuột nghiêng 3D • Kéo thả dây đeo • Nhấp thẻ để lật',
+        'about.title': 'Giới thiệu & Định hướng',
+        'about.spotlightBadge': 'Soi kính lúp',
+        'about.spotlightHint': 'Di chuột (hoặc chạm) vào ảnh để soi lớp ẩn Cyber-Forest bằng kính lúp xanh lá',
+        'about.eduLabel': 'HỌC VẤN • EDUCATION',
+        'about.eduSchool': 'Đại học Lạc Hồng (Lac Hong University)',
+        'about.eduMajor': 'Ngành Công nghệ Thông tin • Khoa Công nghệ Thông tin',
+        'about.eduDesc': 'Tích cực nghiên cứu ứng dụng thực tiễn giữa phần mềm Fullstack, thị giác máy tính (Computer Vision) và các mô hình IoT tự hành tại môi trường đào tạo định hướng công nghệ của Đại học Lạc Hồng.',
+        'about.dir1Title': 'Thiết kế đồ họa',
+        'about.dir1Desc': 'Thiết kế giao diện UI/UX hiện đại, bộ nhận diện thương hiệu, poster và trải nghiệm người dùng tinh tế với Figma, Photoshop & Illustrator.',
+        'about.dir2Title': 'Dựng video',
+        'about.dir2Desc': 'Biên tập video, chỉnh màu (Color Grading), hiệu ứng chuyển động (Motion Graphics) và kể chuyện bằng hình ảnh chuyên nghiệp.',
+        'about.dir3Title': 'Lập trình Web Frontend / Backend',
+        'about.dir3Desc': 'Xây dựng ứng dụng web toàn diện từ giao diện tương tác đến API RESTful, xác thực người dùng và cơ sở dữ liệu tối ưu.',
+        'about.dir4Title': 'Chế tạo IoT & AI Vision',
+        'about.dir4Desc': 'Lập trình vi điều khiển ESP32/Arduino, tích hợp cảm biến, camera và thuật toán xử lý ảnh cho xe tự hành & giám sát giao thông thông minh.',
+        'skills.title': 'Kỹ năng & Chứng chỉ',
+        'skills.subtitle': 'Sự giao thoa giữa sáng tạo thị giác và kỹ thuật lập trình phần mềm — phần cứng nhúng.',
+        'skills.cat1': 'Thiết kế (UI/UX & Graphic Design)',
+        'skills.cat2': 'Dựng video (Video Editing)',
+        'skills.cat3': 'Lập trình Website Frontend & Backend',
+        'skills.cat4': 'IoT (Vi điều khiển, Cảm biến, Xử lý ảnh)',
+        'skills.softTitle': 'Kỹ năng mềm • Soft Skills',
+        'skills.soft1': 'Giải quyết vấn đề',
+        'skills.soft2': 'Làm việc nhóm & Git Flow',
+        'skills.soft3': 'Tư duy thẩm mỹ & Sáng tạo',
+        'skills.soft4': 'Tự học & Nghiên cứu công nghệ',
+        'skills.soft5': 'Quản lý thời gian',
+        'certs.heading': 'Chứng chỉ chuyên môn (Certifications)',
+        'certs.itTitle': 'Chứng chỉ Tin học',
+        'certs.itDesc': 'Ứng dụng Công nghệ Thông tin chuẩn Quốc gia & Thành thạo tin học văn phòng / xử lý dữ liệu.',
+        'certs.langTitle': 'Chứng chỉ Ngoại ngữ',
+        'certs.langDesc': 'Chứng chỉ Tiếng Anh giao tiếp & đọc hiểu tài liệu kỹ thuật CNTT chuyên ngành.',
+        'certs.viewBtn': 'Xem minh chứng',
+        'projects.title': 'Dự án tiêu biểu',
+        'projects.filterAll': 'Tất cả',
+        'projects.threeTitle': 'MÔ HÌNH 3D TƯƠNG TÁC (THREE.JS) — KÉO CHUỘT ĐỂ XOAY',
+        'projects.viewDetail': 'Chi tiết & Mã nguồn',
+        'projects.view3d': 'Xem 3D',
+        'contact.title': 'Liên hệ & Bình luận',
+        'contact.copy': 'Sao chép',
+        'contact.formTitle': 'Gửi tin nhắn trực tiếp cho Đạt',
+        'contact.lblName': 'Tên của bạn',
+        'contact.lblSubject': 'Chủ đề',
+        'contact.lblMessage': 'Nội dung tin nhắn',
+        'guestbook.title': 'Guestbook • Sổ lưu bút',
+        'guestbook.sub': 'Lưu trữ cục bộ qua localStorage',
+        'guestbook.post': 'Gửi',
+        'cv.printBtn': 'Xuất PDF 1 trang A4'
+      },
+      en: {
+        'preloader.loading': 'Growing the digital emerald forest...',
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.skills': 'Skills',
+        'nav.projects': 'Projects',
+        'nav.experience': 'Experience',
+        'nav.philosophy': 'Philosophy',
+        'nav.contact': 'Contact',
+        'exp.title': 'Practical Experience & Expertise',
+        'exp.sub': 'Accumulating hands-on experience through research, IoT lab projects, fullstack software, and digital media design at Lac Hong University.',
+        'philo.title': 'Life & Work Philosophy',
+        'nav.soundOff': 'Sound',
+        'nav.soundOn': 'Playing',
+        'nav.cv': 'CV Studio',
+        'canvas.hint': 'Click anywhere on the dark sky to grow glowing trees',
+        'canvas.clear': 'Clear',
+        'hero.badge': 'IT Student • Lac Hong University • Class 25CT111',
+        'hero.greeting': 'Hello, I am',
+        'hero.role1': 'UI/UX & Graphic Design',
+        'hero.role2': 'Video Editing',
+        'hero.role3': 'Fullstack Web & IoT Dev',
+        'hero.desc': 'Blending visual craft in Graphic Design & Video Editing with technical mastery in Fullstack Web Development, Computer Vision, and IoT Embedded Systems to build practical, creative products.',
+        'hero.ctaProjects': 'Explore Projects',
+        'hero.ctaCV': 'Open CV Studio (A4)',
+        'card.cardTitle': 'STUDENT ID CARD • LHU',
+        'card.major': 'Information Technology',
+        'card.flipHint': 'Click to flip',
+        'card.backHeader': 'VERIFICATION DETAILS',
+        'card.lblStudent': 'Student:',
+        'card.lblClass': 'Class:',
+        'card.focusTitle': 'Core Focus Areas',
+        'card.focusBody': 'UI/UX & Graphic Design • Video Editing • Fullstack Web • IoT & Computer Vision.',
+        'card.interactHint': 'Hover to tilt 3D • Drag to pull • Click card to flip',
+        'about.title': 'About & Career Focus',
+        'about.spotlightBadge': 'Spotlight',
+        'about.spotlightHint': 'Hover (or touch) the portrait to reveal the hidden Cyber-Forest layer',
+        'about.eduLabel': 'EDUCATION',
+        'about.eduSchool': 'Lac Hong University (LHU)',
+        'about.eduMajor': 'Major: Information Technology • Faculty of IT',
+        'about.eduDesc': 'Actively researching practical applications bridging Fullstack software, Computer Vision, and autonomous IoT prototypes at Lac Hong University.',
+        'about.dir1Title': 'Graphic & UI/UX Design',
+        'about.dir1Desc': 'Crafting modern UI/UX interfaces, brand visuals, posters, and intuitive user journeys using Figma, Photoshop & Illustrator.',
+        'about.dir2Title': 'Video Editing',
+        'about.dir2Desc': 'Dynamic editing, color grading, motion graphics, and visual storytelling with Premiere Pro, After Effects & CapCut.',
+        'about.dir3Title': 'Fullstack Web Development',
+        'about.dir3Desc': 'Building complete web platforms from responsive frontends to RESTful APIs, authentication, and scalable databases.',
+        'about.dir4Title': 'IoT & Computer Vision',
+        'about.dir4Desc': 'Programming ESP32/Arduino controllers, sensor fusion, and OpenCV vision pipelines for autonomous cars and smart traffic.',
+        'skills.title': 'Skills & Certifications',
+        'skills.subtitle': 'Where visual design creativity meets fullstack software & embedded hardware.',
+        'skills.cat1': 'Design (UI/UX & Graphic Design)',
+        'skills.cat2': 'Video Editing & Motion',
+        'skills.cat3': 'Fullstack Web (Frontend & Backend)',
+        'skills.cat4': 'IoT (MCUs, Sensors, Image Processing)',
+        'skills.softTitle': 'Soft Skills',
+        'skills.soft1': 'Problem Solving',
+        'skills.soft2': 'Teamwork & Git Flow',
+        'skills.soft3': 'Visual Creativity',
+        'skills.soft4': 'Fast Self-Learning',
+        'skills.soft5': 'Time Management',
+        'certs.heading': 'Certifications',
+        'certs.itTitle': 'Informatics Certificate',
+        'certs.itDesc': 'National Applied Information Technology proficiency & office/data productivity certification.',
+        'certs.langTitle': 'Foreign Language Certificate',
+        'certs.langDesc': 'English communication & technical IT documentation reading proficiency.',
+        'certs.viewBtn': 'View Certificate',
+        'projects.title': 'Featured Projects',
+        'projects.filterAll': 'All',
+        'projects.threeTitle': 'INTERACTIVE 3D MODEL (THREE.JS) — DRAG TO ORBIT',
+        'projects.viewDetail': 'Details & Code',
+        'projects.view3d': '3D View',
+        'contact.title': 'Contact & Guestbook',
+        'contact.copy': 'Copy',
+        'contact.formTitle': 'Send a Direct Message',
+        'contact.lblName': 'Your Name',
+        'contact.lblSubject': 'Subject',
+        'contact.lblMessage': 'Message',
+        'guestbook.title': 'Guestbook • Comments',
+        'guestbook.sub': 'Persisted locally via localStorage',
+        'guestbook.post': 'Post',
+        'cv.printBtn': 'Export 1-Page A4 PDF'
+      },
+      zh: {
+        'preloader.loading': '正在培育数字翡翠森林...',
+        'nav.home': '首页',
+        'nav.about': '关于我',
+        'nav.skills': '技能',
+        'nav.projects': '项目',
+        'nav.experience': '实践经验',
+        'nav.philosophy': '人生哲学',
+        'nav.contact': '联系',
+        'exp.title': '实践经验与专业能力',
+        'exp.sub': '在雒鸿大学通过学习、物联网实验室研究、全栈开发及多媒体设计积累实践经验。',
+        'philo.title': '人生哲学与观点',
+        'nav.soundOff': '音效',
+        'nav.soundOn': '播放中',
+        'nav.cv': '简历工作室',
+        'canvas.hint': '点击背景任意位置即可生长发光绿树与花瓣',
+        'canvas.clear': '清除',
+        'hero.badge': '信息技术专业学生 • 雒鸿大学 • 25CT111班',
+        'hero.greeting': '你好，我是',
+        'hero.role1': 'UI/UX 与平面设计',
+        'hero.role2': '视频剪辑',
+        'hero.role3': '全栈网站 & 物联网开发',
+        'hero.desc': '将设计与视频剪辑的审美思维与全栈Web开发、计算机视觉及物联网嵌入式技术相结合，打造实用且富有创意的数字产品。',
+        'hero.ctaProjects': '浏览项目',
+        'hero.ctaCV': '打开 A4 简历',
+        'card.cardTitle': '学生证 • STUDENT ID',
+        'card.major': '信息技术专业',
+        'card.flipHint': '点击翻转',
+        'card.backHeader': '身份认证信息',
+        'card.lblStudent': '姓名:',
+        'card.lblClass': '班级:',
+        'card.focusTitle': '核心方向',
+        'card.focusBody': 'UI/UX设计 • 视频剪辑 • 全栈Web开发 • 物联网与图像识别。',
+        'card.interactHint': '悬停3D倾斜 • 拖拽拉动挂绳 • 点击卡片正反翻转',
+        'about.title': '个人简介与发展方向',
+        'about.spotlightBadge': '聚光灯',
+        'about.spotlightHint': '移动鼠标（或触摸）照片，通过翠绿放大镜揭示隐藏图层',
+        'about.eduLabel': '教育背景',
+        'about.eduSchool': '雒鸿大学 (Lac Hong University)',
+        'about.eduMajor': '信息技术专业 • 信息技术学院',
+        'about.eduDesc': '积极探索全栈软件、计算机视觉与自动驾驶物联网模型的跨界实践应用。',
+        'about.dir1Title': '平面与 UI/UX 设计',
+        'about.dir1Desc': '使用 Figma、Photoshop 与 Illustrator 打造现代 UI/UX 界面及视觉品牌设计。',
+        'about.dir2Title': '视频剪辑与特效',
+        'about.dir2Desc': '擅长视频剪辑、调色、动态图形与视觉叙事（Premiere / After Effects / CapCut）。',
+        'about.dir3Title': '全栈网站开发',
+        'about.dir3Desc': '构建前后端一体的 Web 系统、RESTful API 接口与数据库架构。',
+        'about.dir4Title': '物联网与图像识别',
+        'about.dir4Desc': '基于 ESP32/Arduino、传感器与 OpenCV 实现自动循迹小车与智能交通违章抓拍。',
+        'skills.title': '技能与证书',
+        'skills.subtitle': '视觉设计创意与全栈软硬件开发技术的深度融合。',
+        'skills.cat1': '设计能力 (UI/UX & 平面设计)',
+        'skills.cat2': '视频剪辑 (Video Editing)',
+        'skills.cat3': '全栈网站开发 (Frontend & Backend)',
+        'skills.cat4': '物联网 (微控制器、传感器、图像处理)',
+        'skills.softTitle': '软技能 • Soft Skills',
+        'skills.soft1': '问题解决能力',
+        'skills.soft2': '团队协作 & Git',
+        'skills.soft3': '视觉创意思维',
+        'skills.soft4': '快速自学能力',
+        'skills.soft5': '时间管理',
+        'certs.heading': '专业证书',
+        'certs.itTitle': '计算机应用证书',
+        'certs.itDesc': '国家标准信息技术应用能力及办公数据处理认证。',
+        'certs.langTitle': '外语等级证书',
+        'certs.langDesc': '英语沟通及IT专业技术文档阅读理解认证。',
+        'certs.viewBtn': '查看证明',
+        'projects.title': '代表项目',
+        'projects.filterAll': '全部',
+        'projects.threeTitle': '3D 交互模型 (THREE.JS) — 拖动旋转视角',
+        'projects.viewDetail': '详情与源码',
+        'projects.view3d': '3D预览',
+        'contact.title': '联系方式与留言板',
+        'contact.copy': '复制',
+        'contact.formTitle': '直接发送消息',
+        'contact.lblName': '您的姓名',
+        'contact.lblSubject': '主题',
+        'contact.lblMessage': '留言内容',
+        'guestbook.title': '访客留言板',
+        'guestbook.sub': '数据保存在本地 localStorage',
+        'guestbook.post': '发送',
+        'cv.printBtn': '导出单页 A4 PDF'
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-full transition font-semibold bg-emerald-500 text-forest-950'
+          : 'lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200';
+      });
+      if (audioEnabled) {
+        const lbl = document.getElementById('audio-label');
+        if (lbl) lbl.textContent = t('nav.soundOn');
+      }
+      if (typeof renderProjects === 'function' && document.getElementById('projects-grid')) renderProjects();
+      if (typeof renderCVSheet === 'function' && document.getElementById('cv-print-sheet')) renderCVSheet();
+    }
+
+
+    // =========================================================
+    // 3. TOAST HELPER
+    // =========================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'forest-pill px-4 py-2.5 rounded-xl text-xs font-medium text-emerald-200 border border-emerald-400/50 flex items-center gap-2 pointer-events-auto transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function copyText(value, label) {
+      navigator.clipboard.writeText(value).then(() => {
+        showToast(`${label}: ${value} ✓`);
+      }).catch(() => {
+        showToast(value);
+      });
+    }
+
+
+    // =========================================================
+    // 4. WEB AUDIO API — NATURE / SPACE AMBIENT SOUND ENGINE
+    // =========================================================
+    let audioCtx = null;
+    let audioEnabled = false;
+    let masterGain = null;
+    let chimeInterval = null;
+    let noiseNode = null;
+    let padOscs = [];
+
+    function initAmbientAudio() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      // Soft forest breeze (filtered pink-like noise)
+      const bufferSize = audioCtx.sampleRate * 3;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.099046;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.035;
+      }
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = noiseBuffer;
+      noiseNode.loop = true;
+
+      const windFilter = audioCtx.createBiquadFilter();
+      windFilter.type = 'bandpass';
+      windFilter.frequency.value = 340;
+      windFilter.Q.value = 1.2;
+
+      const windLfo = audioCtx.createOscillator();
+      const windLfoGain = audioCtx.createGain();
+      windLfo.frequency.value = 0.12;
+      windLfoGain.gain.value = 160;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windFilter.frequency);
+      windLfo.start();
+
+      const windGain = audioCtx.createGain();
+      windGain.gain.value = 0.35;
+      noiseNode.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(masterGain);
+      noiseNode.start();
+
+      // Deep space/forest harmonic pad (D2, A2, F3, C4)
+      const freqs = [73.42, 110.0, 174.61, 261.63];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        g.gain.value = idx === 0 ? 0.08 : 0.035;
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        osc.start();
+        padOscs.push(osc);
+      });
+
+      // Occasional forest dewdrop chime
+      chimeInterval = setInterval(() => {
+        if (!audioEnabled) return;
+        if (Math.random() < 0.65) playChime(1);
+      }, 3200);
+    }
+
+    function playChime(boost = 1) {
+      if (!audioEnabled || !audioCtx) return;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045 * boost, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 1.9);
+    }
+
+    function toggleAmbientAudio() {
+      if (!audioCtx) initAmbientAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      audioEnabled = !audioEnabled;
+      const now = audioCtx.currentTime;
+      const eq = document.getElementById('audio-eq');
+      const label = document.getElementById('audio-label');
+      if (audioEnabled) {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.6, now + 0.8);
+        eq.classList.add('eq-active');
+        label.textContent = t('nav.soundOn');
+        playChime(1.3);
+      } else {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+        eq.classList.remove('eq-active');
+        label.textContent = t('nav.soundOff');
+      }
+    }
+
+
+    // =========================================================
+    // 5. HTML5 CANVAS: FALLING PETALS + CLICK-TO-GROW BRANCHING TREES + RIPPLES
+    // =========================================================
+    const canvas = document.getElementById('forest-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0;
+
+    const ambientPetals = [];
+    const burstPetals = [];
+    const ripples = [];
+    const trees = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    class FallingPetal {
+      constructor(randomY = false) {
+        this.reset(randomY);
+      }
+      reset(randomY = false) {
+        this.x = Math.random() * cw;
+        this.y = randomY ? Math.random() * ch : -20;
+        this.size = 4 + Math.random() * 5.5;
+        this.vy = 0.45 + Math.random() * 0.75;
+        this.vx = (Math.random() - 0.5) * 0.55;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.025;
+        this.swaySeed = Math.random() * Math.PI * 2;
+        this.alpha = 0.35 + Math.random() * 0.4;
+        const palette = ['#f5efe6', '#f3be7a', '#e09644', '#93c5fd', '#fffaf3'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update(time) {
+        this.y += this.vy;
+        this.x += this.vx + Math.sin(time * 0.0012 + this.swaySeed) * 0.4;
+        this.angle += this.spin;
+        if (this.y > ch + 25 || this.x < -30 || this.x > cw + 30) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.quadraticCurveTo(this.size * 0.8, -this.size * 0.2, 0, this.size);
+        ctx.quadraticCurveTo(-this.size * 0.8, -this.size * 0.2, 0, -this.size);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 24; i++) ambientPetals.push(new FallingPetal(true));
+
+    class BurstPetal {
+      constructor(x, y) {
+        const ang = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * 4.2;
+        this.x = x;
+        this.y = y;
+        this.vx = Math.cos(ang) * speed;
+        this.vy = Math.sin(ang) * speed - 1.4;
+        this.size = 4 + Math.random() * 4.5;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.14;
+        this.life = 1;
+        this.decay = 0.012 + Math.random() * 0.008;
+        const palette = ['#f3be7a', '#f5efe6', '#e09644', '#93c5fd'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update() {
+        this.vx *= 0.98;
+        this.vy += 0.045;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.angle += this.spin;
+        this.life -= this.decay;
+      }
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.globalAlpha = Math.max(0, this.life * 0.85);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size * 0.55, this.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class LightRipple {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.r1 = 4;
+        this.r2 = 2;
+        this.alpha = 0.85;
+      }
+      update() {
+        this.r1 += 3.8;
+        this.r2 += 2.5;
+        this.alpha *= 0.95;
+      }
+      draw() {
+        if (this.alpha < 0.02) return;
+        ctx.save();
+        ctx.strokeStyle = '#f3be7a';
+        ctx.globalAlpha = this.alpha;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r1, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = this.alpha * 0.45;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    class BranchingTree {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.createdAt = performance.now();
+        this.branches = [];
+        this.leaves = [];
+        this.maxDepth = 4;
+        this.opacity = 1;
+        this.seed = Math.random() * 100;
+        const baseLen = 40 + Math.random() * 22;
+        this.buildBranch(x, y, -Math.PI / 2 + (Math.random() - 0.5) * 0.14, baseLen, 6, 0);
+      }
+      buildBranch(x1, y1, angle, len, width, depth) {
+        const x2 = x1 + Math.cos(angle) * len;
+        const y2 = y1 + Math.sin(angle) * len;
+        this.branches.push({ x1, y1, x2, y2, width, depth });
+
+        if (depth >= 2) {
+          const leafCount = depth === this.maxDepth ? 4 : 2;
+          for (let i = 0; i < leafCount; i++) {
+            this.leaves.push({
+              x: x2 + (Math.random() - 0.5) * 14,
+              y: y2 + (Math.random() - 0.5) * 14,
+              r: 3.5 + Math.random() * 4,
+              depth,
+              color: Math.random() > 0.3 ? '#f3be7a' : (Math.random() > 0.45 ? '#f5efe6' : '#60a5fa'),
+              ang: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        if (depth < this.maxDepth) {
+          const split = depth === 0 ? 2 : (Math.random() > 0.25 ? 2 : 3);
+          for (let i = 0; i < split; i++) {
+            const spread = (i === 0 ? -1 : i === 1 ? 1 : 0) * (0.3 + Math.random() * 0.24);
+            this.buildBranch(
+              x2, y2,
+              angle + spread + (Math.random() - 0.5) * 0.12,
+              len * (0.72 + Math.random() * 0.08),
+              Math.max(1.2, width * 0.68),
+              depth + 1
+            );
+          }
+        }
+      }
+      draw(now) {
+        const age = (now - this.createdAt) / 1000;
+        if (this.fading) this.opacity -= 0.02;
+        if (this.opacity <= 0) return false;
+
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        const sway = Math.sin(now * 0.0014 + this.seed) * 1.5;
+
+        ctx.lineCap = 'round';
+        for (const b of this.branches) {
+          const startTime = b.depth * 0.13;
+          const tProg = Math.min(1, Math.max(0, (age - startTime) / 0.2));
+          if (tProg <= 0) continue;
+
+          const swayFactor = b.depth / this.maxDepth;
+          const cx2 = b.x1 + (b.x2 - b.x1) * tProg + sway * swayFactor;
+          const cy2 = b.y1 + (b.y2 - b.y1) * tProg;
+
+          ctx.strokeStyle = b.depth < 2 ? '#475569' : '#c9782b';
+          ctx.lineWidth = b.width;
+          ctx.beginPath();
+          ctx.moveTo(b.x1 + sway * Math.max(0, (b.depth - 1) / this.maxDepth), b.y1);
+          ctx.lineTo(cx2, cy2);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = this.opacity * 0.88;
+        for (const lf of this.leaves) {
+          const startTime = lf.depth * 0.13 + 0.1;
+          const lProg = Math.min(1, Math.max(0, (age - startTime) / 0.24));
+          if (lProg <= 0) continue;
+
+          ctx.fillStyle = lf.color;
+          ctx.beginPath();
+          ctx.ellipse(lf.x + sway, lf.y, lf.r * 0.6 * lProg, lf.r * 1.1 * lProg, lf.ang, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        return true;
+      }
+    }
+
+    function spawnTreeAt(x, y) {
+      ripples.push(new LightRipple(x, y));
+      for (let i = 0; i < 16; i++) burstPetals.push(new BurstPetal(x, y));
+      trees.push(new BranchingTree(x, y));
+      if (trees.length > 8) {
+        trees[0].fading = true;
+      }
+      playChime(1.1);
+    }
+
+    function clearCanvasTrees() {
+      trees.forEach(tr => tr.fading = true);
+    }
+
+    // Trigger tree growth on clicking background / non-control areas
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, textarea, select, label, #id-card-flip, #spotlight-stage, #three-project-stage, #project-modal, #cert-modal, #cv-modal, header')) {
+        return;
+      }
+      spawnTreeAt(e.clientX, e.clientY);
+    });
+
+    function animateCanvas(now) {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = trees.length - 1; i >= 0; i--) {
+          const alive = trees[i].draw(now);
+          if (!alive) trees.splice(i, 1);
+        }
+
+        for (const p of ambientPetals) {
+          p.update(now);
+          p.draw();
+        }
+
+        for (let i = burstPetals.length - 1; i >= 0; i--) {
+          burstPetals[i].update();
+          burstPetals[i].draw();
+          if (burstPetals[i].life <= 0) burstPetals.splice(i, 1);
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          ripples[i].update();
+          ripples[i].draw();
+          if (ripples[i].alpha < 0.02) ripples.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    requestAnimationFrame(animateCanvas);
+
+
+    // =========================================================
+    // 6. 3D LANYARD STUDENT ID CARD (SPRING PENDULUM + TILT + FLIP)
+    // =========================================================
+    let cardFlipped = false;
+    function flipStudentCard() {
+      cardFlipped = !cardFlipped;
+      const card = document.getElementById('id-card-flip');
+      card.classList.toggle('is-flipped', cardFlipped);
+      // Impulse kick on flip
+      pendulumState.velAngle += cardFlipped ? 0.045 : -0.045;
+      playChime(0.9);
+    }
+
+    const pendulumState = {
+      angle: 0,
+      velAngle: 0,
+      dragX: 0,
+      dragY: 0,
+      velX: 0,
+      velY: 0,
+      targetTiltX: 0,
+      targetTiltY: 0,
+      tiltX: 0,
+      tiltY: 0
+    };
+
+    (function initLanyardPhysics() {
+      const stage = document.getElementById('lanyard-stage');
+      const pendulumEl = document.getElementById('lanyard-pendulum');
+      const tiltEl = document.getElementById('id-card-tilt');
+      const flipEl = document.getElementById('id-card-flip');
+      const glareEl = document.getElementById('id-card-glare');
+      const holoEl = document.getElementById('id-card-holo');
+
+      let isDraggingCard = false;
+      let startedOnCard = false;
+      let pointerDownPos = { x: 0, y: 0 };
+      let dragMoved = false;
+
+      pendulumEl.addEventListener('pointerdown', (e) => {
+        isDraggingCard = true;
+        dragMoved = false;
+        startedOnCard = Boolean(e.target.closest('#id-card-flip'));
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingCard) return;
+        const dx = e.clientX - pointerDownPos.x;
+        const dy = e.clientY - pointerDownPos.y;
+        if (Math.hypot(dx, dy) > 8) {
+          dragMoved = true;
+          // Elastic tether clamp while dragging
+          pendulumState.dragX = Math.max(-55, Math.min(55, dx * 0.45));
+          pendulumState.dragY = Math.max(-25, Math.min(45, dy * 0.4));
+          pendulumState.angle = Math.max(-0.28, Math.min(0.28, -pendulumState.dragX * 0.0042));
+        }
+      }, { passive: true });
+
+      function endCardDrag() {
+        if (!isDraggingCard) return;
+        isDraggingCard = false;
+        if (!dragMoved && startedOnCard) {
+          flipStudentCard();
+        }
+        startedOnCard = false;
+      }
+
+      window.addEventListener('pointerup', endCardDrag);
+      window.addEventListener('pointercancel', endCardDrag);
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        pendulumState.targetTiltY = nx * 15;
+        pendulumState.targetTiltX = -ny * 12;
+        if (!isDraggingCard) {
+          pendulumState.velAngle += nx * 0.0022;
+        }
+        if (glareEl) {
+          glareEl.style.background = `radial-gradient(circle at ${(nx + 1) * 50}% ${(ny + 1) * 50}%, rgba(167, 243, 208, 0.45), transparent 60%)`;
+        }
+        if (holoEl) {
+          holoEl.style.backgroundPosition = `${50 - nx * 40}% ${50 - ny * 40}%`;
+        }
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        pendulumState.targetTiltX = 0;
+        pendulumState.targetTiltY = 0;
+      });
+
+      let lanyardVisible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          lanyardVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 }).observe(stage);
+      }
+
+      function tick(now) {
+        if (lanyardVisible && !document.hidden) {
+          if (!isDraggingCard) {
+            // Spring-pendulum physics with gentle breeze + elastic pull snapback
+            const breeze = Math.sin(now * 0.0014) * 0.00045;
+            const accel = -0.065 * pendulumState.angle + breeze;
+            pendulumState.velAngle = (pendulumState.velAngle + accel) * 0.92;
+            pendulumState.angle += pendulumState.velAngle;
+
+            pendulumState.velX = (pendulumState.velX - 0.14 * pendulumState.dragX) * 0.78;
+            pendulumState.velY = (pendulumState.velY - 0.14 * pendulumState.dragY) * 0.78;
+            pendulumState.dragX += pendulumState.velX;
+            pendulumState.dragY += pendulumState.velY;
+          }
+
+          pendulumState.tiltX += (pendulumState.targetTiltX - pendulumState.tiltX) * 0.12;
+          pendulumState.tiltY += (pendulumState.targetTiltY - pendulumState.tiltY) * 0.12;
+
+          const deg = pendulumState.angle * (180 / Math.PI);
+          pendulumEl.style.transform = `translate3d(${pendulumState.dragX.toFixed(2)}px, ${pendulumState.dragY.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg)`;
+          tiltEl.style.transform = `rotateX(${pendulumState.tiltX.toFixed(2)}deg) rotateY(${pendulumState.tiltY.toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+
+    // =========================================================
+    // 8. PROJECTS DATA, FILTERING, MODAL + COPY CODE
+    // =========================================================
+    const PROJECTS = [
+      {
+        id: 'autonomous-car',
+        threeIndex: 0,
+        categories: ['iot', 'ai'],
+        badge: 'IoT & Computer Vision',
+        title: {
+          vi: 'Xe ô tô tự hành chạy theo làn đường',
+          en: 'Lane-Keeping Autonomous Car',
+          zh: '自动循迹保持车道智能小车'
+        },
+        summary: {
+          vi: 'Mô hình xe IoT nhận diện vạch kẻ đường bằng camera & cảm biến hồng ngoại/siêu âm, tự động tính góc lái PID giữ làn và điều khiển tốc độ động cơ qua PWM.',
+          en: 'IoT autonomous vehicle using camera vision & IR/ultrasonic sensors to detect lane markings, compute PID steering corrections, and regulate motor PWM.',
+          zh: '结合摄像头视觉与红外/超声波传感器的物联网智能小车，自动识别车道线并通过PID算法与PWM控制实现稳健循迹。'
+        },
+        stack: ['Python', 'OpenCV', 'ESP32 / Arduino', 'L298N PWM', 'PID Control'],
+        highlights: {
+          vi: [
+            'Xử lý ảnh ROI + Canny Edge + Hough Transform phát hiện hai vạch làn đường theo thời gian thực.',
+            'Bộ điều khiển PID tinh chỉnh góc Servo / tốc độ vi sai hai bánh mượt mà khi vào cua.',
+            'Cảm biến siêu âm HC-SR04 tự động phanh khẩn cấp khi gặp vật cản phía trước.'
+          ],
+          en: [
+            'Real-time ROI, Canny Edge & Hough Transform pipeline for dual lane-line extraction.',
+            'PID feedback controller computing smooth steering angle and differential wheel speed.',
+            'Ultrasonic HC-SR04 safety stop triggered when obstacles appear within threshold.'
+          ],
+          zh: [
+            '通过 ROI 区域截取、Canny 边缘检测与霍夫变换实时提取双侧车道线。',
+            'PID 闭环控制平滑调节转向角与双轮差速。',
+            'HC-SR04 超声波传感器在前方出现障碍物时自动触发紧急制动。'
+          ]
+        },
+        codeLang: 'python',
+        code: `# Lane-Keeping PID Vision Pipeline (OpenCV + Serial ESP32)
+import cv2
+import numpy as np
+
+def compute_lane_offset(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, (0, 0, 190), (180, 45, 255))
+    edges = cv2.Canny(cv2.GaussianBlur(mask, (5, 5), 0), 50, 150)
+
+    h, w = edges.shape
+    roi = edges[int(h * 0.55):, :]
+    lines = cv2.HoughLinesP(roi, 1, np.pi/180, 40, minLineLength=35, maxLineGap=25)
+
+    center_x = w // 2
+    if lines is not None:
+        xs = [(l[0][0] + l[0][2]) / 2 for l in lines]
+        lane_center = sum(xs) / len(xs)
+        return (lane_center - center_x) / center_x  # Normalized error [-1..1]
+    return 0.0
+
+def pid_steer(error, prev_err, integral, kp=28.0, ki=0.4, kd=12.0):
+    integral += error
+    derivative = error - prev_err
+    steer_angle = 90 + (kp * error + ki * integral + kd * derivative)
+    return max(45, min(135, int(steer_angle))), error, integral`
+      },
+      {
+        id: 'traffic-camera',
+        threeIndex: 1,
+        categories: ['ai', 'iot'],
+        badge: 'AI & Smart IoT',
+        title: {
+          vi: 'Hệ thống Camera phạt nguội thông minh',
+          en: 'Smart Traffic Violation Camera',
+          zh: '智能交通违章抓拍系统'
+        },
+        summary: {
+          vi: 'Ứng dụng AI/Computer Vision & IoT tự động phát hiện phương tiện vượt đèn đỏ hoặc sai làn, trích xuất biển số (ANPR), lưu trữ bằng chứng và gửi cảnh báo tức thời.',
+          en: 'AI/Computer Vision & IoT system detecting red-light running and lane violations, capturing license plates via OCR/ANPR, archiving evidence, and dispatching alerts.',
+          zh: '融合AI视觉与物联网的智能交通监控系统，自动识别闯红灯及压线违章，抓拍识别车牌并实时存储告警。'
+        },
+        stack: ['YOLOv8', 'OpenCV', 'EasyOCR', 'FastAPI / Node', 'IoT Trigger'],
+        highlights: {
+          vi: [
+            'Nhận diện trạng thái đèn giao thông & theo dõi quỹ đạo phương tiện vượt vạch dừng (Stop-line crossing).',
+            'Tự động cắt vùng biển số xe, tăng nét và đọc ký tự biển số Việt Nam bằng OCR.',
+            'Đẩy ảnh minh chứng, timestamp và mã biển số về Server & Dashboard quản lý vi phạm.'
+          ],
+          en: [
+            'Tracks vehicle bounding boxes across stop-line zones synced with traffic signal state.',
+            'Crops license plate ROIs with perspective correction and extracts plate numbers via OCR.',
+            'Uploads violation snapshot, timestamp, and plate metadata to REST API dashboard.'
+          ],
+          zh: [
+            '结合信号灯状态追踪车辆越过停止线的轨迹以判定违章。',
+            '自动裁剪车牌区域并增强画质，利用 OCR 提取车牌号。',
+            '将违章截图、时间戳与车牌号实时推送至后台管理面板。'
+          ]
+        },
+        codeLang: 'python',
+        code: `# Smart Traffic Violation & Plate Capture Pipeline
+import cv2
+import datetime
+
+def check_red_light_violation(bbox, stop_line_y, light_state):
+    x1, y1, x2, y2 = bbox
+    vehicle_bottom = y2
+    if light_state == "RED" and vehicle_bottom < stop_line_y:
+        return True
+    return False
+
+def process_violation(frame, plate_box, ocr_reader, api_client):
+    px1, py1, px2, py2 = plate_box
+    plate_crop = frame[py1:py2, px1:px2]
+    gray = cv2.cvtColor(plate_crop, cv2.COLOR_BGR2GRAY)
+    plate_text = ocr_reader.read_plate(gray)
+
+    payload = {
+        "plate": plate_text,
+        "violation": "RED_LIGHT_CROSSING",
+        "captured_at": datetime.datetime.now().isoformat(),
+        "camera_id": "LHU-CAM-01"
+    }
+    api_client.post("/api/violations", json=payload)
+    return payload`
+      },
+      {
+        id: 'fullstack-web',
+        threeIndex: 2,
+        categories: ['web'],
+        badge: 'Website Fullstack',
+        title: {
+          vi: 'Website Fullstack (Frontend & Backend)',
+          en: 'Fullstack Web Platform (FE & BE)',
+          zh: '全栈 Web 管理与数据平台'
+        },
+        summary: {
+          vi: 'Hệ thống website quản lý & hiển thị dữ liệu thời gian thực kết nối REST API, xác thực JWT và cơ sở dữ liệu quan hệ/NoSQL với giao diện responsive tối ưu.',
+          en: 'Fullstack web management & analytics dashboard integrating REST APIs, JWT authentication, and database persistence with responsive UI/UX.',
+          zh: '集成 REST API、JWT 身份认证与数据库持久化的全栈 Web 管理系统与实时数据仪表盘。'
+        },
+        stack: ['React / Tailwind', 'Node.js / Express', 'REST API', 'MongoDB / SQL', 'JWT Auth'],
+        highlights: {
+          vi: [
+            'Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX và biểu đồ trực quan.',
+            'Backend Node.js/Express chuẩn RESTful với phân quyền JWT, validate dữ liệu và xử lý lỗi tập trung.',
+            'Đồng bộ dữ liệu CRUD tức thời với cơ sở dữ liệu và xuất báo cáo chuẩn.'
+          ],
+          en: [
+            'Modular component-driven frontend with responsive grids and live state updates.',
+            'RESTful Node.js/Express backend featuring JWT auth, input validation, and clean middleware.',
+            'Real-time CRUD synchronization with database indexing and exportable reports.'
+          ],
+          zh: [
+            '采用模块化组件架构打造响应式前端与数据可视化界面。',
+            'Node.js/Express 后端实现 JWT 鉴权、参数校验及规范化接口响应。',
+            '与数据库实时 CRUD 同步，支持高效检索与报表导出。'
+          ]
+        },
+        codeLang: 'javascript',
+        code: `// Fullstack Express REST API + Database Controller
+import express from 'express';
+const router = express.Router();
+
+// GET /api/records — Fetch paginated & filtered records
+router.get('/records', async (req, res) => {
+  try {
+    const { status = 'all', q = '' } = req.query;
+    const filter = {};
+    if (status !== 'all') filter.status = status;
+    if (q) filter.title = { $regex: q, $options: 'i' };
+
+    const items = await RecordModel.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(50);
+
+    return res.json({ ok: true, count: items.length, data: items });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+export default router;`
+      }
+    ];
+
+
+    // =========================================================
+    // 12. CV STUDIO (A4 MODERN 2-COL & ATS CLASSIC + PRINT PDF)
+    // =========================================================
+    let currentCVLayout = 'modern';
+
+    function openCVModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCVSheet();
+    }
+
+    function closeCVModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setCVLayout(layout) {
+      currentCVLayout = layout;
+      const btnM = document.getElementById('cv-btn-modern');
+      const btnA = document.getElementById('cv-btn-ats');
+      if (layout === 'modern') {
+        btnM.className = 'px-3 py-1 rounded-full bg-emerald-500 text-forest-950 font-bold transition';
+        btnA.className = 'px-3 py-1 rounded-full text-emerald-200 hover:text-white transition';
+      } else {
+        btnA.className = 'px-3 py-1 rounded-full bg-emerald-500 text-forest-950 font-bold transition';
+        btnM.className = 'px-3 py-1 rounded-full text-emerald-200 hover:text-white transition';
+      }
+      renderCVSheet();
+    }
+
+    function printCV() {
+      window.print();
+    }
+
+    function renderCVSheet() {
+      const sheet = document.getElementById('cv-print-sheet');
+      const isVI = currentLang === 'vi';
+      const isZH = currentLang === 'zh';
+
+      const labels = {
+        role: isVI ? 'Thiết kế • Dựng Video • Lập trình Fullstack & IoT' : (isZH ? '设计 • 视频剪辑 • 全栈Web与物联网开发' : 'Design • Video Editing • Fullstack Web & IoT'),
+        objectiveTitle: isVI ? 'MỤC TIÊU NGHỀ NGHIỆP' : (isZH ? '职业目标' : 'CAREER OBJECTIVE'),
+        objective: isVI
+          ? 'Sinh viên ngành Công nghệ Thông tin tại Đại học Lạc Hồng (Lớp 25CT111, MSSV: 125000004). Định hướng phát triển kết hợp Thiết kế UI/UX, Dựng video, Lập trình Website Fullstack và IoT/Computer Vision để kiến tạo sản phẩm công nghệ giàu trải nghiệm và giá trị thực tiễn.'
+          : (isZH
+            ? '雒鸿大学信息技术专业学生（25CT111班，学号：125000004）。专注融合UI/UX设计、视频剪辑、全栈网站开发与物联网计算机视觉技术。'
+            : 'Information Technology student at Lac Hong University (Class 25CT111, ID: 125000004), combining UI/UX Design, Video Editing, Fullstack Web Development, and IoT/Computer Vision to build impactful digital products.'),
+        eduTitle: isVI ? 'HỌC VẤN' : (isZH ? '教育背景' : 'EDUCATION'),
+        skillsTitle: isVI ? 'KỸ NĂNG CHUYÊN MÔN' : (isZH ? '专业技能' : 'TECHNICAL SKILLS'),
+        softTitle: isVI ? 'KỸ NĂNG MỀM' : (isZH ? '软技能' : 'SOFT SKILLS'),
+        certsTitle: isVI ? 'CHỨNG CHỈ' : (isZH ? '专业证书' : 'CERTIFICATIONS'),
+        projectsTitle: isVI ? 'DỰ ÁN TIÊU BIỂU' : (isZH ? '代表项目' : 'KEY PROJECTS')
+      };
+
+      if (currentCVLayout === 'modern') {
+        sheet.innerHTML = `
+          <div class="grid grid-cols-12 h-[297mm] w-[210mm]">
+            <!-- Midnight Royal Navy Sidebar -->
+            <aside class="col-span-4 bg-[#061b52] text-emerald-50 p-6 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex flex-col items-center text-center">
+                  <div class="w-28 h-32 rounded-xl overflow-hidden border-2 border-emerald-400 shadow-lg mb-3">
+                    <img src="${AVATAR_SRC}" onerror="this.onerror=null;this.src=AVATAR_CDN" alt="Nguyễn Chí Đạt" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <h1 class="text-lg font-extrabold tracking-wide text-white">NGUYỄN CHÍ ĐẠT</h1>
+                  <p class="font-mono text-[10px] text-emerald-300 mt-0.5">MSSV: 125000004 • 25CT111</p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="pt-3 border-t border-emerald-400/25 space-y-1.5 text-[10.5px]">
+                  <p class="font-mono text-[9.5px] uppercase tracking-widest text-emerald-300 font-bold mb-1">CONTACT</p>
+                  <p><strong class="text-emerald-300">Tel/Zalo:</strong> 0773 903 913</p>
+                  <p class="break-all"><strong class="text-emerald-300">Email:</strong> lenguyenthanhdat356@gmail.com</p>
+                  <p class="break-all"><strong class="text-emerald-300">GitHub:</strong> github.com/Datnguyen1706</p>
+                  <p><strong class="text-emerald-300">University:</strong> Đại học Lạc Hồng</p>
+                </div>
+
+                <!-- Skills -->
+                <div class="pt-3 border-t border-emerald-400/25 space-y-2 text-[10.5px]">
+                  <p class="font-mono text-[9.5px] uppercase tracking-widest text-emerald-300 font-bold">${labels.skillsTitle}</p>
+                  <div>
+                    <div class="flex justify-between"><span>UI/UX &amp; Graphic Design</span><span class="text-emerald-300">90%</span></div>
+                    <div class="h-1.5 bg-emerald-950 rounded-full mt-0.5"><div class="h-full bg-emerald-400 rounded-full" style="width:90%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between"><span>Video Editing (Pr/Ae/CapCut)</span><span class="text-emerald-300">89%</span></div>
+                    <div class="h-1.5 bg-emerald-950 rounded-full mt-0.5"><div class="h-full bg-emerald-400 rounded-full" style="width:89%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between"><span>Fullstack Web (React/Node/SQL)</span><span class="text-emerald-300">90%</span></div>
+                    <div class="h-1.5 bg-emerald-950 rounded-full mt-0.5"><div class="h-full bg-emerald-400 rounded-full" style="width:90%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between"><span>IoT &amp; Computer Vision</span><span class="text-emerald-300">86%</span></div>
+                    <div class="h-1.5 bg-emerald-950 rounded-full mt-0.5"><div class="h-full bg-emerald-400 rounded-full" style="width:86%"></div></div>
+                  </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="pt-3 border-t border-emerald-400/25 space-y-1.5 text-[10.5px]">
+                  <p class="font-mono text-[9.5px] uppercase tracking-widest text-emerald-300 font-bold">${labels.certsTitle}</p>
+                  <p>• Chứng chỉ Tin học (Ứng dụng CNTT)</p>
+                  <p>• Chứng chỉ Ngoại ngữ (Tiếng Anh)</p>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="pt-3 border-t border-emerald-400/25 space-y-1 text-[10.5px]">
+                  <p class="font-mono text-[9.5px] uppercase tracking-widest text-emerald-300 font-bold">${labels.softTitle}</p>
+                  <p>• Tư duy sáng tạo &amp; Giải quyết vấn đề</p>
+                  <p>• Làm việc nhóm, Git Flow &amp; Quản lý thời gian</p>
+                </div>
+              </div>
+
+              <p class="font-mono text-[9px] text-emerald-300/70">LHU • IT FACULTY • 25CT111</p>
+            </aside>
+
+            <!-- Main Column -->
+            <main class="col-span-8 p-7 bg-white text-slate-800 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="border-b-2 border-emerald-600 pb-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-700 font-bold">PORTFOLIO &amp; CURRICULUM VITAE</p>
+                  <h2 class="text-2xl font-extrabold text-emerald-950 mt-0.5">NGUYỄN CHÍ ĐẠT</h2>
+                  <p class="text-xs font-semibold text-emerald-700 mt-0.5">${labels.role}</p>
+                </div>
+
+                <section>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-l-4 border-emerald-600 pl-2 mb-1.5">${labels.objectiveTitle}</h3>
+                  <p class="text-[11px] leading-relaxed text-slate-700">${labels.objective}</p>
+                </section>
+
+                <section>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-l-4 border-emerald-600 pl-2 mb-1.5">${labels.eduTitle}</h3>
+                  <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2.5 text-[11px]">
+                    <div class="flex justify-between font-bold text-emerald-950">
+                      <span>Đại học Lạc Hồng (Lac Hong University)</span>
+                      <span class="font-mono text-emerald-700">Lớp: 25CT111</span>
+                    </div>
+                    <p class="text-slate-700 mt-0.5">Ngành Công nghệ Thông tin • MSSV: <strong class="font-mono">125000004</strong></p>
+                  </div>
+                </section>
+
+                <section>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-l-4 border-emerald-600 pl-2 mb-2">${labels.projectsTitle}</h3>
+                  <div class="space-y-2.5">
+                    <div class="p-2.5 rounded-lg border border-slate-200">
+                      <div class="flex justify-between items-baseline">
+                        <h4 class="text-xs font-bold text-emerald-950">1. ${PROJECTS[0].title[currentLang]}</h4>
+                        <span class="font-mono text-[9.5px] text-emerald-700 font-semibold">OpenCV • ESP32 • PID</span>
+                      </div>
+                      <p class="text-[10.5px] text-slate-600 mt-1 leading-snug">${PROJECTS[0].summary[currentLang]}</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-lg border border-slate-200">
+                      <div class="flex justify-between items-baseline">
+                        <h4 class="text-xs font-bold text-emerald-950">2. ${PROJECTS[1].title[currentLang]}</h4>
+                        <span class="font-mono text-[9.5px] text-emerald-700 font-semibold">YOLOv8 • OCR • IoT</span>
+                      </div>
+                      <p class="text-[10.5px] text-slate-600 mt-1 leading-snug">${PROJECTS[1].summary[currentLang]}</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-lg border border-slate-200">
+                      <div class="flex justify-between items-baseline">
+                        <h4 class="text-xs font-bold text-emerald-950">3. ${PROJECTS[2].title[currentLang]}</h4>
+                        <span class="font-mono text-[9.5px] text-emerald-700 font-semibold">React • Node.js • SQL</span>
+                      </div>
+                      <p class="text-[10.5px] text-slate-600 mt-1 leading-snug">${PROJECTS[2].summary[currentLang]}</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-l-4 border-emerald-600 pl-2 mb-1.5">TOOLS &amp; STACK</h3>
+                  <p class="text-[10.5px] text-slate-700 leading-relaxed">
+                    <strong>Design &amp; Video:</strong> Figma, Photoshop, Illustrator, Canva, Premiere Pro, After Effects, CapCut.<br/>
+                    <strong>Web &amp; Backend:</strong> HTML5, CSS3, Tailwind CSS, JavaScript, React, Node.js, Express, Python, SQL/MongoDB.<br/>
+                    <strong>IoT &amp; AI:</strong> ESP32, Arduino, Raspberry Pi, OpenCV, Ultrasonic/IR Sensors, PWM Motor Control.
+                  </p>
+                </section>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 flex justify-between text-[9.5px] font-mono text-slate-500">
+                <span>Nguyễn Chí Đạt — MSSV: 125000004</span>
+                <span>github.com/Datnguyen1706</span>
+              </div>
+            </main>
+          </div>
+        `;
+      } else {
+        // ATS CLASSIC SINGLE-COLUMN LAYOUT
+        sheet.innerHTML = `
+          <div class="p-8 h-[297mm] w-[210mm] bg-white text-slate-900 flex flex-col justify-between">
+            <div class="space-y-3.5">
+              <!-- Header -->
+              <header class="border-b-2 border-emerald-700 pb-3 flex items-center justify-between gap-4">
+                <div>
+                  <h1 class="text-2xl font-extrabold text-emerald-950 tracking-tight">NGUYỄN CHÍ ĐẠT</h1>
+                  <p class="text-xs font-semibold text-emerald-700 mt-0.5">${labels.role}</p>
+                  <p class="font-mono text-[10.5px] text-slate-700 mt-1.5">
+                    SĐT/Zalo: 0773 903 913 | Email: lenguyenthanhdat356@gmail.com | GitHub: github.com/Datnguyen1706
+                  </p>
+                  <p class="font-mono text-[10.5px] text-slate-600 mt-0.5">
+                    Đại học Lạc Hồng (Lac Hong University) • Lớp: 25CT111 • MSSV: 125000004
+                  </p>
+                </div>
+              </header>
+
+              <section>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-200 pb-1 mb-1.5">${labels.objectiveTitle}</h2>
+                <p class="text-[11px] leading-relaxed text-slate-700">${labels.objective}</p>
+              </section>
+
+              <section>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-200 pb-1 mb-1.5">${labels.eduTitle}</h2>
+                <div class="flex justify-between text-[11px]">
+                  <strong>Đại học Lạc Hồng — Ngành Công nghệ Thông tin (Lớp 25CT111)</strong>
+                  <span class="font-mono text-emerald-800">MSSV: 125000004</span>
+                </div>
+              </section>
+
+              <section>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-200 pb-1 mb-1.5">${labels.skillsTitle}</h2>
+                <ul class="text-[11px] text-slate-700 space-y-1 list-disc pl-4">
+                  <li><strong>Thiết kế (Design):</strong> UI/UX Prototyping (Figma), Graphic Design (Photoshop, Illustrator, Canva).</li>
+                  <li><strong>Dựng video (Video Editing):</strong> Premiere Pro, After Effects, CapCut Pro, Color Grading &amp; Motion.</li>
+                  <li><strong>Lập trình Web Fullstack:</strong> HTML5, CSS3, Tailwind CSS, JavaScript, React, Node.js/Express, REST API, SQL/MongoDB.</li>
+                  <li><strong>IoT &amp; Xử lý ảnh:</strong> ESP32, Arduino, OpenCV, YOLOv8, Cảm biến siêu âm/hồng ngoại, Điều khiển động cơ PWM.</li>
+                  <li><strong>Kỹ năng mềm:</strong> Giải quyết vấn đề, Làm việc nhóm (Git Flow), Tư duy sáng tạo, Tự học công nghệ mới.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-200 pb-1 mb-1.5">${labels.projectsTitle}</h2>
+                <div class="space-y-2 text-[11px]">
+                  <div>
+                    <div class="flex justify-between font-bold text-emerald-950">
+                      <span>${PROJECTS[0].title[currentLang]}</span>
+                      <span class="font-mono text-[10px] text-emerald-700">Python, OpenCV, ESP32, PID</span>
+                    </div>
+                    <p class="text-slate-700 leading-snug">${PROJECTS[0].summary[currentLang]}</p>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold text-emerald-950">
+                      <span>${PROJECTS[1].title[currentLang]}</span>
+                      <span class="font-mono text-[10px] text-emerald-700">YOLOv8, OpenCV, OCR/ANPR, IoT</span>
+                    </div>
+                    <p class="text-slate-700 leading-snug">${PROJECTS[1].summary[currentLang]}</p>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold text-emerald-950">
+                      <span>${PROJECTS[2].title[currentLang]}</span>
+                      <span class="font-mono text-[10px] text-emerald-700">React, Tailwind, Node.js, REST API, SQL</span>
+                    </div>
+                    <p class="text-slate-700 leading-snug">${PROJECTS[2].summary[currentLang]}</p>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-200 pb-1 mb-1.5">${labels.certsTitle}</h2>
+                <ul class="text-[11px] text-slate-700 space-y-0.5 list-disc pl-4">
+                  <li><strong>Chứng chỉ Tin học:</strong> Ứng dụng Công nghệ Thông tin chuẩn Quốc gia.</li>
+                  <li><strong>Chứng chỉ Ngoại ngữ:</strong> Tiếng Anh giao tiếp &amp; đọc hiểu tài liệu kỹ thuật CNTT.</li>
+                </ul>
+              </section>
+            </div>
+
+            <footer class="border-t border-slate-200 pt-2 flex justify-between font-mono text-[9.5px] text-slate-500">
+              <span>NGUYỄN CHÍ ĐẠT • ATS CLASSIC CV</span>
+              <span>MSSV: 125000004 • 0773 903 913</span>
+            </footer>
+          </div>
+        `;
+      }
+    }
+
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      requestAnimationFrame(() => {
+        items.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('is-visible'), Math.min(idx * 55, 250));
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (typeof closeProjectModal === 'function') closeProjectModal();
+        if (typeof closeCertLightbox === 'function') closeCertLightbox();
+        if (typeof closeCVModal === 'function') closeCVModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateAvatars();
+      initScrollReveal();
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Chí Đạt — Dự án tiêu biểu</title>
+  <meta name="description" content="Các dự án IoT, Computer Vision và Website Fullstack tiêu biểu cùng mô hình 3D Three.js." />
+
+  <!-- Google Fonts: Be Vietnam Pro, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            forest: {
+              950: '#0b0e17',
+              900: '#0f1626',
+              850: '#121f3d',
+              800: '#152957',
+              700: '#1d3673',
+            },
+            emerald: {
+              50: '#fdf8f2',
+              100: '#f5efe6',
+              200: '#ebd8be',
+              300: '#f3be7a',
+              400: '#e09644',
+              500: '#c9782b',
+              600: '#a85d1a',
+              700: '#9a5317',
+              800: '#102459',
+              900: '#0a183d',
+              950: '#071029',
+            },
+            emeraldGlow: {
+              600: '#a85d1a',
+              500: '#c9782b',
+              400: '#e09644',
+              300: '#f3be7a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js CDN (deferred so initial render is instant) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #0c0d11;
+      --bg-canopy: #061b52;
+      --emerald-deep: #c9782b;
+      --emerald-core: #e09644;
+      --emerald-bright: #f3be7a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #f5efe6;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Midnight Royal Navy -> Warm Obsidian Charcoal Editorial Gradient */
+    .forest-bg-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(ellipse 65% 65% at 12% 35%, rgba(12, 47, 138, 0.55), transparent 68%),
+        radial-gradient(ellipse 50% 50% at 88% 75%, rgba(201, 120, 43, 0.12), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 10%, rgba(25, 65, 165, 0.28), transparent 68%),
+        linear-gradient(112deg, #04184b 0%, #081e54 34%, #0d121d 68%, #101012 100%);
+    }
+
+    /* Interactive HTML5 Canvas */
+    #forest-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    /* Main Content sits above canvas */
+    #main-app {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Midnight Navy-Charcoal Glassmorphism Card */
+    .forest-glass {
+      background: linear-gradient(145deg, rgba(13, 27, 62, 0.62), rgba(14, 15, 20, 0.78));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(224, 150, 68, 0.22);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.55),
+        0 0 24px -8px rgba(30, 64, 175, 0.25),
+        inset 0 1px 0 rgba(245, 239, 230, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .forest-glass:hover {
+      border-color: rgba(243, 190, 122, 0.45);
+      box-shadow:
+        0 18px 38px -10px rgba(0, 0, 0, 0.65),
+        0 0 32px -6px rgba(224, 150, 68, 0.22),
+        inset 0 1px 0 rgba(245, 239, 230, 0.20);
+    }
+
+    .forest-pill {
+      background: rgba(11, 18, 36, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(224, 150, 68, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.50), 0 0 22px rgba(12, 47, 138, 0.25);
+    }
+
+    /* Champagne Ivory -> Warm Gold Headline Gradient */
+    .text-emerald-gradient {
+      background: linear-gradient(135deg, #fffaf3 0%, #f5efe6 48%, #e09644 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b3473;
+      border-radius: 999px;
+      border: 2px solid #0c0d11;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e09644;
+    }
+
+    /* Preloader Animations */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(112deg, #04184b 0%, #0a142c 52%, #101012 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* 3D Lanyard Card Flip & Perspective */
+    .lanyard-perspective {
+      perspective: 1400px;
+    }
+    .lanyard-pendulum {
+      transform-origin: top center;
+      will-change: transform;
+    }
+    .id-card-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .id-card-wrapper.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .id-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .id-card-back {
+      transform: rotateY(180deg);
+    }
+    .lanyard-weave {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(245, 239, 230, 0.07) 0px, rgba(245, 239, 230, 0.07) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(4, 24, 75, 0.45) 0px, rgba(4, 24, 75, 0.45) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #061b52 0%, #0d2b73 48%, #071945 100%);
+    }
+    .id-card-holo {
+      background: linear-gradient(
+        118deg,
+        transparent 20%,
+        rgba(243, 190, 122, 0.14) 36%,
+        rgba(245, 239, 230, 0.22) 45%,
+        rgba(96, 165, 250, 0.14) 52%,
+        rgba(224, 150, 68, 0.14) 60%,
+        transparent 76%
+      );
+      background-size: 220% 220%;
+      mix-blend-mode: screen;
+      transition: background-position 0.12s ease-out;
+    }
+
+    /* Spotlight Mask Hover */
+    .spotlight-stage {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .spotlight-secret-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: circle(0px at 50% 50%);
+      transition: clip-path 0.08s linear;
+      pointer-events: none;
+    }
+    .spotlight-lens {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      border: 2px solid #e09644;
+      box-shadow:
+        0 0 28px rgba(224, 150, 68, 0.65),
+        inset 0 0 24px rgba(30, 64, 175, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .spotlight-stage.is-active .spotlight-lens {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Sound Visualizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-active .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-active .eq-bar-2 { animation: eqBar 0.5s ease-in-out 0.15s infinite; }
+    .eq-active .eq-bar-3 { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+
+    /* Skill progress bar shimmer */
+    .skill-bar-fill {
+      background: linear-gradient(90deg, #1d4ed8, #c9782b, #f3be7a);
+      box-shadow: 0 0 12px rgba(224, 150, 68, 0.45);
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(8, 12, 24, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* CV Studio A4 Sheet */
+    .cv-a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      background: #ffffff;
+      color: #0f172a;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (max-width: 860px) {
+      .cv-a4-scale-wrap {
+        transform-origin: top center;
+        transform: scale(0.46);
+        margin-bottom: -155mm;
+      }
+    }
+    @media (min-width: 861px) and (max-width: 1120px) {
+      .cv-a4-scale-wrap {
+        transform-origin: top center;
+        transform: scale(0.75);
+        margin-bottom: -70mm;
+      }
+    }
+
+    /* PRINT STYLES — STRICT SINGLE A4 PAGE PDF EXPORT */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .forest-bg-aura,
+      #forest-canvas,
+      #preloader,
+      #main-app,
+      #project-modal,
+      #cert-modal,
+      #toast-container,
+      #cv-toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      #cv-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      #cv-modal-scroll {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      .cv-a4-scale-wrap {
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .cv-a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        overflow: hidden !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Deep Midnight Aura Background -->
+  <div class="forest-bg-aura"></div>
+
+  <!-- Interactive HTML5 Canvas: Falling Petals + Click-to-Grow Branching Trees + Light Ripples -->
+  <canvas id="forest-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Content Wrapper (Google Sites Embed Ready) -->
+  <div id="main-app">
+    <!-- Inline Control Bar (Designed for Google Sites Embed — No Fixed Overlap) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-1 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full forest-pill text-[11px] text-emerald-200/85">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-emerald-300 font-semibold">Dự án • Projects</span>
+        <span class="hidden md:inline text-emerald-100/50">•</span>
+        <span class="hidden md:inline" data-i18n="canvas.hint">Nhấp vào nền tối để trồng cây xanh phát sáng</span>
+        <button type="button" onclick="clearCanvasTrees()" class="ml-1 font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 transition" data-i18n="canvas.clear">Dọn</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-forest-950/90 border border-emerald-500/25 rounded-full p-0.5 text-[11px] font-mono">
+          <button type="button" onclick="setLanguage('vi')" data-lang-btn="vi" class="lang-btn px-2 py-1 rounded-full transition font-semibold bg-emerald-500 text-forest-950">VI</button>
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200">EN</button>
+          <button type="button" onclick="setLanguage('zh')" data-lang-btn="zh" class="lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200">中文</button>
+        </div>
+
+        <!-- Web Audio Toggle -->
+        <button type="button" id="audio-toggle-btn" onclick="toggleAmbientAudio()" title="Ambient Forest Sound"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 hover:border-emerald-400/70 text-emerald-300 transition text-xs">
+          <div id="audio-eq" class="flex items-end gap-0.5 h-3.5 w-3.5 justify-center">
+            <span class="eq-bar-1 w-0.5 h-1.5 bg-emerald-400 rounded-full"></span>
+            <span class="eq-bar-2 w-0.5 h-2.5 bg-emerald-400 rounded-full"></span>
+            <span class="eq-bar-3 w-0.5 h-1 bg-emerald-400 rounded-full"></span>
+          </div>
+          <span id="audio-label" class="hidden sm:inline font-mono text-[11px]" data-i18n="nav.soundOff">Âm thanh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 4: PROJECTS + INTERACTIVE THREE.JS 3D STAGE
+    ========================================================== -->
+    <section id="projects" class="py-8 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs tracking-[0.25em] uppercase text-emerald-400 mb-2">04 / FEATURED PROJECTS</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="projects.title">Dự án tiêu biểu</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button type="button" onclick="filterProjects('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-forest-950 shadow-[0_0_16px_rgba(34,197,94,0.4)] transition" data-i18n="projects.filterAll">Tất cả</button>
+          <button type="button" onclick="filterProjects('iot')" data-filter="iot" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold forest-glass text-emerald-200 hover:text-emerald-300 transition">IoT &amp; Embedded</button>
+          <button type="button" onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold forest-glass text-emerald-200 hover:text-emerald-300 transition">AI &amp; Computer Vision</button>
+          <button type="button" onclick="filterProjects('web')" data-filter="web" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold forest-glass text-emerald-200 hover:text-emerald-300 transition">Website Fullstack</button>
+        </div>
+      </div>
+
+      <!-- Interactive Three.js 3D Stage -->
+      <div class="reveal-item rounded-3xl p-4 sm:p-5 mb-10 bg-slate-900/75 backdrop-blur-md border border-slate-700/60 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-mono text-xs text-slate-200 font-semibold" data-i18n="projects.threeTitle">MÔ HÌNH 3D TƯƠNG TÁC (THREE.JS) — KÉO CHUỘT ĐỂ XOAY</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="switchThreeModel(0)" data-3d-btn="0" class="three-switch-btn px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500 text-slate-950 font-bold transition">01. Autonomous Car</button>
+            <button type="button" onclick="switchThreeModel(1)" data-3d-btn="1" class="three-switch-btn px-3 py-1 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-200 border border-slate-600/60 hover:border-emerald-400/50 transition">02. Traffic Camera</button>
+            <button type="button" onclick="switchThreeModel(2)" data-3d-btn="2" class="three-switch-btn px-3 py-1 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-200 border border-slate-600/60 hover:border-emerald-400/50 transition">03. Fullstack Cloud</button>
+          </div>
+        </div>
+        <div id="three-project-stage" class="relative w-full h-[270px] sm:h-[330px] rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-[#0c1614] border border-slate-700/70 cursor-grab active:cursor-grabbing">
+          <div id="three-hud-label" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-600/60 font-mono text-[11px] text-slate-200 pointer-events-none">
+            3D View: Lane-Keeping Autonomous Car
+          </div>
+        </div>
+      </div>
+
+      <!-- Flagship Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS for smooth i18n + filtering -->
+      </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="border-t border-emerald-500/15 py-6 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
+      <div class="font-mono">
+        © 2026 <span class="text-emerald-300 font-semibold">Nguyễn Chí Đạt</span> • LHU 25CT111 • MSSV 125000004
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">GitHub</a>
+        <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Zalo</a>
+        <a href="mailto:lenguyenthanhdat356@gmail.com" class="hover:text-emerald-300 transition">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: PROJECT DETAIL + CODE MODAL
+  ========================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this) closeProjectModal()">
+    <div class="forest-glass rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border border-emerald-400/40">
+      <button type="button" onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-forest-950/80 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-forest-950 flex items-center justify-center transition">✕</button>
+      <div id="project-modal-content"></div>
+    </div>
+  </div>
+
+
+  <script>
+    // Avatar URL (uses local repo file when hosted, automatically falls back to GitHub Raw inside Google Sites Embed Code)
+    const AVATAR_LOCAL = "./assets/avatar.jpg";
+    const AVATAR_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/avatar.jpg";
+    const AVATAR_SRC = (window.location.hostname.includes('googleusercontent.com') || window.location.protocol === 'about:' || window.location.protocol === 'data:')
+      ? AVATAR_CDN
+      : AVATAR_LOCAL;
+
+    function hydrateAvatars() {
+      document.querySelectorAll('img[data-avatar]').forEach(img => {
+        img.decoding = 'async';
+        img.onerror = function() {
+          if (this.src !== AVATAR_CDN) {
+            this.onerror = null;
+            this.src = AVATAR_CDN;
+          }
+        };
+        img.src = AVATAR_SRC;
+      });
+    }
+
+    // =========================================================
+    // 1. MULTILINGUAL DICTIONARY (VI | EN | 中文)
+    // =========================================================
+    let currentLang = 'vi';
+
+    const I18N = {
+      vi: {
+        'preloader.loading': 'Đang ươm mầm khu rừng số...',
+        'nav.home': 'Trang chủ',
+        'nav.about': 'Giới thiệu',
+        'nav.skills': 'Kỹ năng',
+        'nav.projects': 'Dự án',
+        'nav.experience': 'Kinh nghiệm',
+        'nav.philosophy': 'Triết lý sống',
+        'nav.contact': 'Liên hệ',
+        'exp.title': 'Kinh nghiệm thực tế & Chuyên môn',
+        'exp.sub': 'Tích lũy kinh nghiệm thực chiến qua quá trình học tập, nghiên cứu lab IoT, lập trình phần mềm và thiết kế truyền thông tại Đại học Lạc Hồng.',
+        'philo.title': 'Triết lý sống & Quan điểm',
+        'nav.soundOff': 'Âm thanh',
+        'nav.soundOn': 'Đang phát',
+        'nav.cv': 'CV Studio',
+        'canvas.hint': 'Nhấp vào nền tối để trồng cây xanh phát sáng',
+        'canvas.clear': 'Dọn',
+        'hero.badge': 'Sinh viên CNTT • Đại học Lạc Hồng • Lớp 25CT111',
+        'hero.greeting': 'Xin chào, tôi là',
+        'hero.role1': 'Thiết kế UI/UX & Đồ họa',
+        'hero.role2': 'Dựng Video',
+        'hero.role3': 'Lập trình Fullstack & IoT',
+        'hero.desc': 'Kết hợp tư duy thẩm mỹ của Thiết kế & Dựng video cùng nền tảng kỹ thuật Lập trình Web Fullstack, Trí tuệ nhân tạo (Computer Vision) và Hệ thống nhúng IoT để tạo ra các sản phẩm công nghệ thực tiễn, mượt mà và giàu tính sáng tạo.',
+        'hero.ctaProjects': 'Khám phá Dự án',
+        'hero.ctaCV': 'Mở CV Studio (A4)',
+        'card.cardTitle': 'THẺ SINH VIÊN • STUDENT ID',
+        'card.major': 'Ngành Công nghệ Thông tin',
+        'card.flipHint': 'Bấm lật',
+        'card.backHeader': 'THÔNG TIN XÁC THỰC',
+        'card.lblStudent': 'Sinh viên:',
+        'card.lblClass': 'Lớp:',
+        'card.focusTitle': 'Định hướng chuyên môn',
+        'card.focusBody': 'Thiết kế UI/UX & Đồ họa • Dựng video • Lập trình Website Fullstack • IoT & Xử lý hình ảnh.',
+        'card.interactHint': 'Di chuột nghiêng 3D • Kéo thả dây đeo • Nhấp thẻ để lật',
+        'about.title': 'Giới thiệu & Định hướng',
+        'about.spotlightBadge': 'Soi kính lúp',
+        'about.spotlightHint': 'Di chuột (hoặc chạm) vào ảnh để soi lớp ẩn Cyber-Forest bằng kính lúp xanh lá',
+        'about.eduLabel': 'HỌC VẤN • EDUCATION',
+        'about.eduSchool': 'Đại học Lạc Hồng (Lac Hong University)',
+        'about.eduMajor': 'Ngành Công nghệ Thông tin • Khoa Công nghệ Thông tin',
+        'about.eduDesc': 'Tích cực nghiên cứu ứng dụng thực tiễn giữa phần mềm Fullstack, thị giác máy tính (Computer Vision) và các mô hình IoT tự hành tại môi trường đào tạo định hướng công nghệ của Đại học Lạc Hồng.',
+        'about.dir1Title': 'Thiết kế đồ họa',
+        'about.dir1Desc': 'Thiết kế giao diện UI/UX hiện đại, bộ nhận diện thương hiệu, poster và trải nghiệm người dùng tinh tế với Figma, Photoshop & Illustrator.',
+        'about.dir2Title': 'Dựng video',
+        'about.dir2Desc': 'Biên tập video, chỉnh màu (Color Grading), hiệu ứng chuyển động (Motion Graphics) và kể chuyện bằng hình ảnh chuyên nghiệp.',
+        'about.dir3Title': 'Lập trình Web Frontend / Backend',
+        'about.dir3Desc': 'Xây dựng ứng dụng web toàn diện từ giao diện tương tác đến API RESTful, xác thực người dùng và cơ sở dữ liệu tối ưu.',
+        'about.dir4Title': 'Chế tạo IoT & AI Vision',
+        'about.dir4Desc': 'Lập trình vi điều khiển ESP32/Arduino, tích hợp cảm biến, camera và thuật toán xử lý ảnh cho xe tự hành & giám sát giao thông thông minh.',
+        'skills.title': 'Kỹ năng & Chứng chỉ',
+        'skills.subtitle': 'Sự giao thoa giữa sáng tạo thị giác và kỹ thuật lập trình phần mềm — phần cứng nhúng.',
+        'skills.cat1': 'Thiết kế (UI/UX & Graphic Design)',
+        'skills.cat2': 'Dựng video (Video Editing)',
+        'skills.cat3': 'Lập trình Website Frontend & Backend',
+        'skills.cat4': 'IoT (Vi điều khiển, Cảm biến, Xử lý ảnh)',
+        'skills.softTitle': 'Kỹ năng mềm • Soft Skills',
+        'skills.soft1': 'Giải quyết vấn đề',
+        'skills.soft2': 'Làm việc nhóm & Git Flow',
+        'skills.soft3': 'Tư duy thẩm mỹ & Sáng tạo',
+        'skills.soft4': 'Tự học & Nghiên cứu công nghệ',
+        'skills.soft5': 'Quản lý thời gian',
+        'certs.heading': 'Chứng chỉ chuyên môn (Certifications)',
+        'certs.itTitle': 'Chứng chỉ Tin học',
+        'certs.itDesc': 'Ứng dụng Công nghệ Thông tin chuẩn Quốc gia & Thành thạo tin học văn phòng / xử lý dữ liệu.',
+        'certs.langTitle': 'Chứng chỉ Ngoại ngữ',
+        'certs.langDesc': 'Chứng chỉ Tiếng Anh giao tiếp & đọc hiểu tài liệu kỹ thuật CNTT chuyên ngành.',
+        'certs.viewBtn': 'Xem minh chứng',
+        'projects.title': 'Dự án tiêu biểu',
+        'projects.filterAll': 'Tất cả',
+        'projects.threeTitle': 'MÔ HÌNH 3D TƯƠNG TÁC (THREE.JS) — KÉO CHUỘT ĐỂ XOAY',
+        'projects.viewDetail': 'Chi tiết & Mã nguồn',
+        'projects.view3d': 'Xem 3D',
+        'contact.title': 'Liên hệ & Bình luận',
+        'contact.copy': 'Sao chép',
+        'contact.formTitle': 'Gửi tin nhắn trực tiếp cho Đạt',
+        'contact.lblName': 'Tên của bạn',
+        'contact.lblSubject': 'Chủ đề',
+        'contact.lblMessage': 'Nội dung tin nhắn',
+        'guestbook.title': 'Guestbook • Sổ lưu bút',
+        'guestbook.sub': 'Lưu trữ cục bộ qua localStorage',
+        'guestbook.post': 'Gửi',
+        'cv.printBtn': 'Xuất PDF 1 trang A4'
+      },
+      en: {
+        'preloader.loading': 'Growing the digital emerald forest...',
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.skills': 'Skills',
+        'nav.projects': 'Projects',
+        'nav.experience': 'Experience',
+        'nav.philosophy': 'Philosophy',
+        'nav.contact': 'Contact',
+        'exp.title': 'Practical Experience & Expertise',
+        'exp.sub': 'Accumulating hands-on experience through research, IoT lab projects, fullstack software, and digital media design at Lac Hong University.',
+        'philo.title': 'Life & Work Philosophy',
+        'nav.soundOff': 'Sound',
+        'nav.soundOn': 'Playing',
+        'nav.cv': 'CV Studio',
+        'canvas.hint': 'Click anywhere on the dark sky to grow glowing trees',
+        'canvas.clear': 'Clear',
+        'hero.badge': 'IT Student • Lac Hong University • Class 25CT111',
+        'hero.greeting': 'Hello, I am',
+        'hero.role1': 'UI/UX & Graphic Design',
+        'hero.role2': 'Video Editing',
+        'hero.role3': 'Fullstack Web & IoT Dev',
+        'hero.desc': 'Blending visual craft in Graphic Design & Video Editing with technical mastery in Fullstack Web Development, Computer Vision, and IoT Embedded Systems to build practical, creative products.',
+        'hero.ctaProjects': 'Explore Projects',
+        'hero.ctaCV': 'Open CV Studio (A4)',
+        'card.cardTitle': 'STUDENT ID CARD • LHU',
+        'card.major': 'Information Technology',
+        'card.flipHint': 'Click to flip',
+        'card.backHeader': 'VERIFICATION DETAILS',
+        'card.lblStudent': 'Student:',
+        'card.lblClass': 'Class:',
+        'card.focusTitle': 'Core Focus Areas',
+        'card.focusBody': 'UI/UX & Graphic Design • Video Editing • Fullstack Web • IoT & Computer Vision.',
+        'card.interactHint': 'Hover to tilt 3D • Drag to pull • Click card to flip',
+        'about.title': 'About & Career Focus',
+        'about.spotlightBadge': 'Spotlight',
+        'about.spotlightHint': 'Hover (or touch) the portrait to reveal the hidden Cyber-Forest layer',
+        'about.eduLabel': 'EDUCATION',
+        'about.eduSchool': 'Lac Hong University (LHU)',
+        'about.eduMajor': 'Major: Information Technology • Faculty of IT',
+        'about.eduDesc': 'Actively researching practical applications bridging Fullstack software, Computer Vision, and autonomous IoT prototypes at Lac Hong University.',
+        'about.dir1Title': 'Graphic & UI/UX Design',
+        'about.dir1Desc': 'Crafting modern UI/UX interfaces, brand visuals, posters, and intuitive user journeys using Figma, Photoshop & Illustrator.',
+        'about.dir2Title': 'Video Editing',
+        'about.dir2Desc': 'Dynamic editing, color grading, motion graphics, and visual storytelling with Premiere Pro, After Effects & CapCut.',
+        'about.dir3Title': 'Fullstack Web Development',
+        'about.dir3Desc': 'Building complete web platforms from responsive frontends to RESTful APIs, authentication, and scalable databases.',
+        'about.dir4Title': 'IoT & Computer Vision',
+        'about.dir4Desc': 'Programming ESP32/Arduino controllers, sensor fusion, and OpenCV vision pipelines for autonomous cars and smart traffic.',
+        'skills.title': 'Skills & Certifications',
+        'skills.subtitle': 'Where visual design creativity meets fullstack software & embedded hardware.',
+        'skills.cat1': 'Design (UI/UX & Graphic Design)',
+        'skills.cat2': 'Video Editing & Motion',
+        'skills.cat3': 'Fullstack Web (Frontend & Backend)',
+        'skills.cat4': 'IoT (MCUs, Sensors, Image Processing)',
+        'skills.softTitle': 'Soft Skills',
+        'skills.soft1': 'Problem Solving',
+        'skills.soft2': 'Teamwork & Git Flow',
+        'skills.soft3': 'Visual Creativity',
+        'skills.soft4': 'Fast Self-Learning',
+        'skills.soft5': 'Time Management',
+        'certs.heading': 'Certifications',
+        'certs.itTitle': 'Informatics Certificate',
+        'certs.itDesc': 'National Applied Information Technology proficiency & office/data productivity certification.',
+        'certs.langTitle': 'Foreign Language Certificate',
+        'certs.langDesc': 'English communication & technical IT documentation reading proficiency.',
+        'certs.viewBtn': 'View Certificate',
+        'projects.title': 'Featured Projects',
+        'projects.filterAll': 'All',
+        'projects.threeTitle': 'INTERACTIVE 3D MODEL (THREE.JS) — DRAG TO ORBIT',
+        'projects.viewDetail': 'Details & Code',
+        'projects.view3d': '3D View',
+        'contact.title': 'Contact & Guestbook',
+        'contact.copy': 'Copy',
+        'contact.formTitle': 'Send a Direct Message',
+        'contact.lblName': 'Your Name',
+        'contact.lblSubject': 'Subject',
+        'contact.lblMessage': 'Message',
+        'guestbook.title': 'Guestbook • Comments',
+        'guestbook.sub': 'Persisted locally via localStorage',
+        'guestbook.post': 'Post',
+        'cv.printBtn': 'Export 1-Page A4 PDF'
+      },
+      zh: {
+        'preloader.loading': '正在培育数字翡翠森林...',
+        'nav.home': '首页',
+        'nav.about': '关于我',
+        'nav.skills': '技能',
+        'nav.projects': '项目',
+        'nav.experience': '实践经验',
+        'nav.philosophy': '人生哲学',
+        'nav.contact': '联系',
+        'exp.title': '实践经验与专业能力',
+        'exp.sub': '在雒鸿大学通过学习、物联网实验室研究、全栈开发及多媒体设计积累实践经验。',
+        'philo.title': '人生哲学与观点',
+        'nav.soundOff': '音效',
+        'nav.soundOn': '播放中',
+        'nav.cv': '简历工作室',
+        'canvas.hint': '点击背景任意位置即可生长发光绿树与花瓣',
+        'canvas.clear': '清除',
+        'hero.badge': '信息技术专业学生 • 雒鸿大学 • 25CT111班',
+        'hero.greeting': '你好，我是',
+        'hero.role1': 'UI/UX 与平面设计',
+        'hero.role2': '视频剪辑',
+        'hero.role3': '全栈网站 & 物联网开发',
+        'hero.desc': '将设计与视频剪辑的审美思维与全栈Web开发、计算机视觉及物联网嵌入式技术相结合，打造实用且富有创意的数字产品。',
+        'hero.ctaProjects': '浏览项目',
+        'hero.ctaCV': '打开 A4 简历',
+        'card.cardTitle': '学生证 • STUDENT ID',
+        'card.major': '信息技术专业',
+        'card.flipHint': '点击翻转',
+        'card.backHeader': '身份认证信息',
+        'card.lblStudent': '姓名:',
+        'card.lblClass': '班级:',
+        'card.focusTitle': '核心方向',
+        'card.focusBody': 'UI/UX设计 • 视频剪辑 • 全栈Web开发 • 物联网与图像识别。',
+        'card.interactHint': '悬停3D倾斜 • 拖拽拉动挂绳 • 点击卡片正反翻转',
+        'about.title': '个人简介与发展方向',
+        'about.spotlightBadge': '聚光灯',
+        'about.spotlightHint': '移动鼠标（或触摸）照片，通过翠绿放大镜揭示隐藏图层',
+        'about.eduLabel': '教育背景',
+        'about.eduSchool': '雒鸿大学 (Lac Hong University)',
+        'about.eduMajor': '信息技术专业 • 信息技术学院',
+        'about.eduDesc': '积极探索全栈软件、计算机视觉与自动驾驶物联网模型的跨界实践应用。',
+        'about.dir1Title': '平面与 UI/UX 设计',
+        'about.dir1Desc': '使用 Figma、Photoshop 与 Illustrator 打造现代 UI/UX 界面及视觉品牌设计。',
+        'about.dir2Title': '视频剪辑与特效',
+        'about.dir2Desc': '擅长视频剪辑、调色、动态图形与视觉叙事（Premiere / After Effects / CapCut）。',
+        'about.dir3Title': '全栈网站开发',
+        'about.dir3Desc': '构建前后端一体的 Web 系统、RESTful API 接口与数据库架构。',
+        'about.dir4Title': '物联网与图像识别',
+        'about.dir4Desc': '基于 ESP32/Arduino、传感器与 OpenCV 实现自动循迹小车与智能交通违章抓拍。',
+        'skills.title': '技能与证书',
+        'skills.subtitle': '视觉设计创意与全栈软硬件开发技术的深度融合。',
+        'skills.cat1': '设计能力 (UI/UX & 平面设计)',
+        'skills.cat2': '视频剪辑 (Video Editing)',
+        'skills.cat3': '全栈网站开发 (Frontend & Backend)',
+        'skills.cat4': '物联网 (微控制器、传感器、图像处理)',
+        'skills.softTitle': '软技能 • Soft Skills',
+        'skills.soft1': '问题解决能力',
+        'skills.soft2': '团队协作 & Git',
+        'skills.soft3': '视觉创意思维',
+        'skills.soft4': '快速自学能力',
+        'skills.soft5': '时间管理',
+        'certs.heading': '专业证书',
+        'certs.itTitle': '计算机应用证书',
+        'certs.itDesc': '国家标准信息技术应用能力及办公数据处理认证。',
+        'certs.langTitle': '外语等级证书',
+        'certs.langDesc': '英语沟通及IT专业技术文档阅读理解认证。',
+        'certs.viewBtn': '查看证明',
+        'projects.title': '代表项目',
+        'projects.filterAll': '全部',
+        'projects.threeTitle': '3D 交互模型 (THREE.JS) — 拖动旋转视角',
+        'projects.viewDetail': '详情与源码',
+        'projects.view3d': '3D预览',
+        'contact.title': '联系方式与留言板',
+        'contact.copy': '复制',
+        'contact.formTitle': '直接发送消息',
+        'contact.lblName': '您的姓名',
+        'contact.lblSubject': '主题',
+        'contact.lblMessage': '留言内容',
+        'guestbook.title': '访客留言板',
+        'guestbook.sub': '数据保存在本地 localStorage',
+        'guestbook.post': '发送',
+        'cv.printBtn': '导出单页 A4 PDF'
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-full transition font-semibold bg-emerald-500 text-forest-950'
+          : 'lang-btn px-2 py-1 rounded-full transition text-emerald-200/70 hover:text-emerald-200';
+      });
+      if (audioEnabled) {
+        const lbl = document.getElementById('audio-label');
+        if (lbl) lbl.textContent = t('nav.soundOn');
+      }
+      if (typeof renderProjects === 'function' && document.getElementById('projects-grid')) renderProjects();
+      if (typeof renderCVSheet === 'function' && document.getElementById('cv-print-sheet')) renderCVSheet();
+    }
+
+
+    // =========================================================
+    // 3. TOAST HELPER
+    // =========================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'forest-pill px-4 py-2.5 rounded-xl text-xs font-medium text-emerald-200 border border-emerald-400/50 flex items-center gap-2 pointer-events-auto transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function copyText(value, label) {
+      navigator.clipboard.writeText(value).then(() => {
+        showToast(`${label}: ${value} ✓`);
+      }).catch(() => {
+        showToast(value);
+      });
+    }
+
+
+    // =========================================================
+    // 4. WEB AUDIO API — NATURE / SPACE AMBIENT SOUND ENGINE
+    // =========================================================
+    let audioCtx = null;
+    let audioEnabled = false;
+    let masterGain = null;
+    let chimeInterval = null;
+    let noiseNode = null;
+    let padOscs = [];
+
+    function initAmbientAudio() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      // Soft forest breeze (filtered pink-like noise)
+      const bufferSize = audioCtx.sampleRate * 3;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.099046;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.035;
+      }
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = noiseBuffer;
+      noiseNode.loop = true;
+
+      const windFilter = audioCtx.createBiquadFilter();
+      windFilter.type = 'bandpass';
+      windFilter.frequency.value = 340;
+      windFilter.Q.value = 1.2;
+
+      const windLfo = audioCtx.createOscillator();
+      const windLfoGain = audioCtx.createGain();
+      windLfo.frequency.value = 0.12;
+      windLfoGain.gain.value = 160;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windFilter.frequency);
+      windLfo.start();
+
+      const windGain = audioCtx.createGain();
+      windGain.gain.value = 0.35;
+      noiseNode.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(masterGain);
+      noiseNode.start();
+
+      // Deep space/forest harmonic pad (D2, A2, F3, C4)
+      const freqs = [73.42, 110.0, 174.61, 261.63];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        g.gain.value = idx === 0 ? 0.08 : 0.035;
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        osc.start();
+        padOscs.push(osc);
+      });
+
+      // Occasional forest dewdrop chime
+      chimeInterval = setInterval(() => {
+        if (!audioEnabled) return;
+        if (Math.random() < 0.65) playChime(1);
+      }, 3200);
+    }
+
+    function playChime(boost = 1) {
+      if (!audioEnabled || !audioCtx) return;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045 * boost, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 1.9);
+    }
+
+    function toggleAmbientAudio() {
+      if (!audioCtx) initAmbientAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      audioEnabled = !audioEnabled;
+      const now = audioCtx.currentTime;
+      const eq = document.getElementById('audio-eq');
+      const label = document.getElementById('audio-label');
+      if (audioEnabled) {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.6, now + 0.8);
+        eq.classList.add('eq-active');
+        label.textContent = t('nav.soundOn');
+        playChime(1.3);
+      } else {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+        eq.classList.remove('eq-active');
+        label.textContent = t('nav.soundOff');
+      }
+    }
+
+
+    // =========================================================
+    // 5. HTML5 CANVAS: FALLING PETALS + CLICK-TO-GROW BRANCHING TREES + RIPPLES
+    // =========================================================
+    const canvas = document.getElementById('forest-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0;
+
+    const ambientPetals = [];
+    const burstPetals = [];
+    const ripples = [];
+    const trees = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    class FallingPetal {
+      constructor(randomY = false) {
+        this.reset(randomY);
+      }
+      reset(randomY = false) {
+        this.x = Math.random() * cw;
+        this.y = randomY ? Math.random() * ch : -20;
+        this.size = 4 + Math.random() * 5.5;
+        this.vy = 0.45 + Math.random() * 0.75;
+        this.vx = (Math.random() - 0.5) * 0.55;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.025;
+        this.swaySeed = Math.random() * Math.PI * 2;
+        this.alpha = 0.35 + Math.random() * 0.4;
+        const palette = ['#f5efe6', '#f3be7a', '#e09644', '#93c5fd', '#fffaf3'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update(time) {
+        this.y += this.vy;
+        this.x += this.vx + Math.sin(time * 0.0012 + this.swaySeed) * 0.4;
+        this.angle += this.spin;
+        if (this.y > ch + 25 || this.x < -30 || this.x > cw + 30) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.quadraticCurveTo(this.size * 0.8, -this.size * 0.2, 0, this.size);
+        ctx.quadraticCurveTo(-this.size * 0.8, -this.size * 0.2, 0, -this.size);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 24; i++) ambientPetals.push(new FallingPetal(true));
+
+    class BurstPetal {
+      constructor(x, y) {
+        const ang = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * 4.2;
+        this.x = x;
+        this.y = y;
+        this.vx = Math.cos(ang) * speed;
+        this.vy = Math.sin(ang) * speed - 1.4;
+        this.size = 4 + Math.random() * 4.5;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.14;
+        this.life = 1;
+        this.decay = 0.012 + Math.random() * 0.008;
+        const palette = ['#f3be7a', '#f5efe6', '#e09644', '#93c5fd'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update() {
+        this.vx *= 0.98;
+        this.vy += 0.045;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.angle += this.spin;
+        this.life -= this.decay;
+      }
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.globalAlpha = Math.max(0, this.life * 0.85);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size * 0.55, this.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class LightRipple {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.r1 = 4;
+        this.r2 = 2;
+        this.alpha = 0.85;
+      }
+      update() {
+        this.r1 += 3.8;
+        this.r2 += 2.5;
+        this.alpha *= 0.95;
+      }
+      draw() {
+        if (this.alpha < 0.02) return;
+        ctx.save();
+        ctx.strokeStyle = '#f3be7a';
+        ctx.globalAlpha = this.alpha;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r1, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = this.alpha * 0.45;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    class BranchingTree {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.createdAt = performance.now();
+        this.branches = [];
+        this.leaves = [];
+        this.maxDepth = 4;
+        this.opacity = 1;
+        this.seed = Math.random() * 100;
+        const baseLen = 40 + Math.random() * 22;
+        this.buildBranch(x, y, -Math.PI / 2 + (Math.random() - 0.5) * 0.14, baseLen, 6, 0);
+      }
+      buildBranch(x1, y1, angle, len, width, depth) {
+        const x2 = x1 + Math.cos(angle) * len;
+        const y2 = y1 + Math.sin(angle) * len;
+        this.branches.push({ x1, y1, x2, y2, width, depth });
+
+        if (depth >= 2) {
+          const leafCount = depth === this.maxDepth ? 4 : 2;
+          for (let i = 0; i < leafCount; i++) {
+            this.leaves.push({
+              x: x2 + (Math.random() - 0.5) * 14,
+              y: y2 + (Math.random() - 0.5) * 14,
+              r: 3.5 + Math.random() * 4,
+              depth,
+              color: Math.random() > 0.3 ? '#f3be7a' : (Math.random() > 0.45 ? '#f5efe6' : '#60a5fa'),
+              ang: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        if (depth < this.maxDepth) {
+          const split = depth === 0 ? 2 : (Math.random() > 0.25 ? 2 : 3);
+          for (let i = 0; i < split; i++) {
+            const spread = (i === 0 ? -1 : i === 1 ? 1 : 0) * (0.3 + Math.random() * 0.24);
+            this.buildBranch(
+              x2, y2,
+              angle + spread + (Math.random() - 0.5) * 0.12,
+              len * (0.72 + Math.random() * 0.08),
+              Math.max(1.2, width * 0.68),
+              depth + 1
+            );
+          }
+        }
+      }
+      draw(now) {
+        const age = (now - this.createdAt) / 1000;
+        if (this.fading) this.opacity -= 0.02;
+        if (this.opacity <= 0) return false;
+
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        const sway = Math.sin(now * 0.0014 + this.seed) * 1.5;
+
+        ctx.lineCap = 'round';
+        for (const b of this.branches) {
+          const startTime = b.depth * 0.13;
+          const tProg = Math.min(1, Math.max(0, (age - startTime) / 0.2));
+          if (tProg <= 0) continue;
+
+          const swayFactor = b.depth / this.maxDepth;
+          const cx2 = b.x1 + (b.x2 - b.x1) * tProg + sway * swayFactor;
+          const cy2 = b.y1 + (b.y2 - b.y1) * tProg;
+
+          ctx.strokeStyle = b.depth < 2 ? '#475569' : '#c9782b';
+          ctx.lineWidth = b.width;
+          ctx.beginPath();
+          ctx.moveTo(b.x1 + sway * Math.max(0, (b.depth - 1) / this.maxDepth), b.y1);
+          ctx.lineTo(cx2, cy2);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = this.opacity * 0.88;
+        for (const lf of this.leaves) {
+          const startTime = lf.depth * 0.13 + 0.1;
+          const lProg = Math.min(1, Math.max(0, (age - startTime) / 0.24));
+          if (lProg <= 0) continue;
+
+          ctx.fillStyle = lf.color;
+          ctx.beginPath();
+          ctx.ellipse(lf.x + sway, lf.y, lf.r * 0.6 * lProg, lf.r * 1.1 * lProg, lf.ang, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        return true;
+      }
+    }
+
+    function spawnTreeAt(x, y) {
+      ripples.push(new LightRipple(x, y));
+      for (let i = 0; i < 16; i++) burstPetals.push(new BurstPetal(x, y));
+      trees.push(new BranchingTree(x, y));
+      if (trees.length > 8) {
+        trees[0].fading = true;
+      }
+      playChime(1.1);
+    }
+
+    function clearCanvasTrees() {
+      trees.forEach(tr => tr.fading = true);
+    }
+
+    // Trigger tree growth on clicking background / non-control areas
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, textarea, select, label, #id-card-flip, #spotlight-stage, #three-project-stage, #project-modal, #cert-modal, #cv-modal, header')) {
+        return;
+      }
+      spawnTreeAt(e.clientX, e.clientY);
+    });
+
+    function animateCanvas(now) {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = trees.length - 1; i >= 0; i--) {
+          const alive = trees[i].draw(now);
+          if (!alive) trees.splice(i, 1);
+        }
+
+        for (const p of ambientPetals) {
+          p.update(now);
+          p.draw();
+        }
+
+        for (let i = burstPetals.length - 1; i >= 0; i--) {
+          burstPetals[i].update();
+          burstPetals[i].draw();
+          if (burstPetals[i].life <= 0) burstPetals.splice(i, 1);
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          ripples[i].update();
+          ripples[i].draw();
+          if (ripples[i].alpha < 0.02) ripples.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    requestAnimationFrame(animateCanvas);
+
+
+    // =========================================================
+    // 8. PROJECTS DATA, FILTERING, MODAL + COPY CODE
+    // =========================================================
+    const PROJECTS = [
+      {
+        id: 'autonomous-car',
+        threeIndex: 0,
+        categories: ['iot', 'ai'],
+        badge: 'IoT & Computer Vision',
+        title: {
+          vi: 'Xe ô tô tự hành chạy theo làn đường',
+          en: 'Lane-Keeping Autonomous Car',
+          zh: '自动循迹保持车道智能小车'
+        },
+        summary: {
+          vi: 'Mô hình xe IoT nhận diện vạch kẻ đường bằng camera & cảm biến hồng ngoại/siêu âm, tự động tính góc lái PID giữ làn và điều khiển tốc độ động cơ qua PWM.',
+          en: 'IoT autonomous vehicle using camera vision & IR/ultrasonic sensors to detect lane markings, compute PID steering corrections, and regulate motor PWM.',
+          zh: '结合摄像头视觉与红外/超声波传感器的物联网智能小车，自动识别车道线并通过PID算法与PWM控制实现稳健循迹。'
+        },
+        stack: ['Python', 'OpenCV', 'ESP32 / Arduino', 'L298N PWM', 'PID Control'],
+        highlights: {
+          vi: [
+            'Xử lý ảnh ROI + Canny Edge + Hough Transform phát hiện hai vạch làn đường theo thời gian thực.',
+            'Bộ điều khiển PID tinh chỉnh góc Servo / tốc độ vi sai hai bánh mượt mà khi vào cua.',
+            'Cảm biến siêu âm HC-SR04 tự động phanh khẩn cấp khi gặp vật cản phía trước.'
+          ],
+          en: [
+            'Real-time ROI, Canny Edge & Hough Transform pipeline for dual lane-line extraction.',
+            'PID feedback controller computing smooth steering angle and differential wheel speed.',
+            'Ultrasonic HC-SR04 safety stop triggered when obstacles appear within threshold.'
+          ],
+          zh: [
+            '通过 ROI 区域截取、Canny 边缘检测与霍夫变换实时提取双侧车道线。',
+            'PID 闭环控制平滑调节转向角与双轮差速。',
+            'HC-SR04 超声波传感器在前方出现障碍物时自动触发紧急制动。'
+          ]
+        },
+        codeLang: 'python',
+        code: `# Lane-Keeping PID Vision Pipeline (OpenCV + Serial ESP32)
+import cv2
+import numpy as np
+
+def compute_lane_offset(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, (0, 0, 190), (180, 45, 255))
+    edges = cv2.Canny(cv2.GaussianBlur(mask, (5, 5), 0), 50, 150)
+
+    h, w = edges.shape
+    roi = edges[int(h * 0.55):, :]
+    lines = cv2.HoughLinesP(roi, 1, np.pi/180, 40, minLineLength=35, maxLineGap=25)
+
+    center_x = w // 2
+    if lines is not None:
+        xs = [(l[0][0] + l[0][2]) / 2 for l in lines]
+        lane_center = sum(xs) / len(xs)
+        return (lane_center - center_x) / center_x  # Normalized error [-1..1]
+    return 0.0
+
+def pid_steer(error, prev_err, integral, kp=28.0, ki=0.4, kd=12.0):
+    integral += error
+    derivative = error - prev_err
+    steer_angle = 90 + (kp * error + ki * integral + kd * derivative)
+    return max(45, min(135, int(steer_angle))), error, integral`
+      },
+      {
+        id: 'traffic-camera',
+        threeIndex: 1,
+        categories: ['ai', 'iot'],
+        badge: 'AI & Smart IoT',
+        title: {
+          vi: 'Hệ thống Camera phạt nguội thông minh',
+          en: 'Smart Traffic Violation Camera',
+          zh: '智能交通违章抓拍系统'
+        },
+        summary: {
+          vi: 'Ứng dụng AI/Computer Vision & IoT tự động phát hiện phương tiện vượt đèn đỏ hoặc sai làn, trích xuất biển số (ANPR), lưu trữ bằng chứng và gửi cảnh báo tức thời.',
+          en: 'AI/Computer Vision & IoT system detecting red-light running and lane violations, capturing license plates via OCR/ANPR, archiving evidence, and dispatching alerts.',
+          zh: '融合AI视觉与物联网的智能交通监控系统，自动识别闯红灯及压线违章，抓拍识别车牌并实时存储告警。'
+        },
+        stack: ['YOLOv8', 'OpenCV', 'EasyOCR', 'FastAPI / Node', 'IoT Trigger'],
+        highlights: {
+          vi: [
+            'Nhận diện trạng thái đèn giao thông & theo dõi quỹ đạo phương tiện vượt vạch dừng (Stop-line crossing).',
+            'Tự động cắt vùng biển số xe, tăng nét và đọc ký tự biển số Việt Nam bằng OCR.',
+            'Đẩy ảnh minh chứng, timestamp và mã biển số về Server & Dashboard quản lý vi phạm.'
+          ],
+          en: [
+            'Tracks vehicle bounding boxes across stop-line zones synced with traffic signal state.',
+            'Crops license plate ROIs with perspective correction and extracts plate numbers via OCR.',
+            'Uploads violation snapshot, timestamp, and plate metadata to REST API dashboard.'
+          ],
+          zh: [
+            '结合信号灯状态追踪车辆越过停止线的轨迹以判定违章。',
+            '自动裁剪车牌区域并增强画质，利用 OCR 提取车牌号。',
+            '将违章截图、时间戳与车牌号实时推送至后台管理面板。'
+          ]
+        },
+        codeLang: 'python',
+        code: `# Smart Traffic Violation & Plate Capture Pipeline
+import cv2
+import datetime
+
+def check_red_light_violation(bbox, stop_line_y, light_state):
+    x1, y1, x2, y2 = bbox
+    vehicle_bottom = y2
+    if light_state == "RED" and vehicle_bottom < stop_line_y:
+        return True
+    return False
+
+def process_violation(frame, plate_box, ocr_reader, api_client):
+    px1, py1, px2, py2 = plate_box
+    plate_crop = frame[py1:py2, px1:px2]
+    gray = cv2.cvtColor(plate_crop, cv2.COLOR_BGR2GRAY)
+    plate_text = ocr_reader.read_plate(gray)
+
+    payload = {
+        "plate": plate_text,
+        "violation": "RED_LIGHT_CROSSING",
+        "captured_at": datetime.datetime.now().isoformat(),
+        "camera_id": "LHU-CAM-01"
+    }
+    api_client.post("/api/violations", json=payload)
+    return payload`
+      },
+      {
+        id: 'fullstack-web',
+        threeIndex: 2,
+        categories: ['web'],
+        badge: 'Website Fullstack',
+        title: {
+          vi: 'Website Fullstack (Frontend & Backend)',
+          en: 'Fullstack Web Platform (FE & BE)',
+          zh: '全栈 Web 管理与数据平台'
+        },
+        summary: {
+          vi: 'Hệ thống website quản lý & hiển thị dữ liệu thời gian thực kết nối REST API, xác thực JWT và cơ sở dữ liệu quan hệ/NoSQL với giao diện responsive tối ưu.',
+          en: 'Fullstack web management & analytics dashboard integrating REST APIs, JWT authentication, and database persistence with responsive UI/UX.',
+          zh: '集成 REST API、JWT 身份认证与数据库持久化的全栈 Web 管理系统与实时数据仪表盘。'
+        },
+        stack: ['React / Tailwind', 'Node.js / Express', 'REST API', 'MongoDB / SQL', 'JWT Auth'],
+        highlights: {
+          vi: [
+            'Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX và biểu đồ trực quan.',
+            'Backend Node.js/Express chuẩn RESTful với phân quyền JWT, validate dữ liệu và xử lý lỗi tập trung.',
+            'Đồng bộ dữ liệu CRUD tức thời với cơ sở dữ liệu và xuất báo cáo chuẩn.'
+          ],
+          en: [
+            'Modular component-driven frontend with responsive grids and live state updates.',
+            'RESTful Node.js/Express backend featuring JWT auth, input validation, and clean middleware.',
+            'Real-time CRUD synchronization with database indexing and exportable reports.'
+          ],
+          zh: [
+            '采用模块化组件架构打造响应式前端与数据可视化界面。',
+            'Node.js/Express 后端实现 JWT 鉴权、参数校验及规范化接口响应。',
+            '与数据库实时 CRUD 同步，支持高效检索与报表导出。'
+          ]
+        },
+        codeLang: 'javascript',
+        code: `// Fullstack Express REST API + Database Controller
+import express from 'express';
+const router = express.Router();
+
+// GET /api/records — Fetch paginated & filtered records
+router.get('/records', async (req, res) => {
+  try {
+    const { status = 'all', q = '' } = req.query;
+    const filter = {};
+    if (status !== 'all') filter.status = status;
+    if (q) filter.title = { $regex: q, $options: 'i' };
+
+    const items = await RecordModel.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(50);
+
+    return res.json({ ok: true, count: items.length, data: items });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+export default router;`
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    function filterProjects(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-filter') === cat;
+        btn.className = isCurrent
+          ? 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-forest-950 shadow-[0_0_16px_rgba(34,197,94,0.4)] transition'
+          : 'filter-btn px-4 py-2 rounded-full text-xs font-semibold forest-glass text-emerald-200 hover:text-emerald-300 transition';
+      });
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(activeFilter));
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="rounded-3xl p-6 flex flex-col justify-between group bg-slate-900/75 backdrop-blur-md border border-slate-700/60 hover:border-emerald-400/55 shadow-xl transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-slate-800 border border-emerald-400/35 font-mono text-[10px] text-emerald-300 font-semibold">${p.badge}</span>
+              <button type="button" onclick="switchThreeModel(${p.threeIndex}); document.getElementById('three-project-stage').scrollIntoView({behavior:'smooth', block:'center'})"
+                      class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-600/60 text-slate-200 hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 transition">
+                ${t('projects.view3d')}
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition mb-2.5">${p.title[currentLang]}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">${p.summary[currentLang]}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.stack.map(s => `<span class="px-2.5 py-0.5 rounded-md bg-slate-800/90 border border-slate-600/50 font-mono text-[10px] text-slate-200">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="openProjectModal('${p.id}')"
+                  class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-slate-100 hover:text-slate-950 border border-slate-600/70 hover:border-emerald-400 font-semibold text-xs flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>${t('projects.viewDetail')}</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('project-modal-content');
+      content.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-mono text-[11px] text-emerald-300 mb-3">${p.badge}</span>
+        <h3 class="text-2xl font-extrabold text-white mb-2">${p.title[currentLang]}</h3>
+        <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">${p.summary[currentLang]}</p>
+
+        <div class="mb-5">
+          <p class="font-mono text-xs uppercase text-emerald-400 mb-2">Architecture &amp; Highlights</p>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-emerald-100/85">
+            ${p.highlights[currentLang].map(h => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▹</span><span>${h}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-forest-950 border border-emerald-500/30 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-forest-900/90 border-b border-emerald-500/20">
+            <span class="font-mono text-xs text-emerald-300">sample_code.${p.codeLang === 'python' ? 'py' : 'js'}</span>
+            <button type="button" id="copy-code-btn" onclick="copyProjectCode('${p.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-[11px] transition">
+              Sao chép code
+            </button>
+          </div>
+          <pre class="p-4 overflow-x-auto font-mono text-xs leading-relaxed text-emerald-200"><code>${escapeHtml(p.code)}</code></pre>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function copyProjectCode(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      navigator.clipboard.writeText(p.code).then(() => {
+        const btn = document.getElementById('copy-code-btn');
+        if (btn) btn.textContent = 'Đã sao chép ✓';
+        showToast('Đã sao chép mã nguồn mẫu!');
+      });
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+
+
+    // =========================================================
+    // 9. THREE.JS INTERACTIVE 3D PROJECT STAGE
+    // =========================================================
+    let threeScene, threeCamera, threeRenderer, threeGroup;
+    let currentThreeIndex = 0;
+    let isDragging3D = false;
+    let prevMouse3D = { x: 0, y: 0 };
+    let targetRotY = 0.5, targetRotX = 0.35;
+    let carWheels = [], scannerLaser = null, cloudPackets = [];
+
+    let threeInitialized = false;
+    let threeVisible = false;
+
+    function initThreeStage() {
+      if (threeInitialized) return;
+      const container = document.getElementById('three-project-stage');
+      if (!container || typeof THREE === 'undefined') return;
+      threeInitialized = true;
+
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      threeScene = new THREE.Scene();
+      threeCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      threeCamera.position.set(0, 2.8, 6.2);
+      threeCamera.lookAt(0, 0.3, 0);
+
+      threeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      threeRenderer.setSize(w, h);
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      container.appendChild(threeRenderer.domElement);
+
+      // Neutral Studio Lights + Subtle Emerald Rim
+      threeScene.add(new THREE.AmbientLight(0xf1f5f9, 0.92));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.3);
+      dirLight.position.set(5, 8, 6);
+      threeScene.add(dirLight);
+      const rimLight = new THREE.PointLight(0xe09644, 0.95, 20);
+      rimLight.position.set(-4, 3, -3);
+      threeScene.add(rimLight);
+
+      // Neutral Slate Grid Floor
+      const grid = new THREE.GridHelper(12, 20, 0x475569, 0x1e293b);
+      grid.position.y = -0.6;
+      threeScene.add(grid);
+
+      threeGroup = new THREE.Group();
+      threeScene.add(threeGroup);
+
+      buildThreeModel(currentThreeIndex);
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          threeVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 }).observe(container);
+      } else {
+        threeVisible = true;
+      }
+
+      // Orbit drag events
+      container.addEventListener('pointerdown', (e) => {
+        isDragging3D = true;
+        prevMouse3D = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointerup', () => { isDragging3D = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging3D) return;
+        const dx = e.clientX - prevMouse3D.x;
+        const dy = e.clientY - prevMouse3D.y;
+        targetRotY += dx * 0.01;
+        targetRotX = Math.max(-0.4, Math.min(0.9, targetRotX + dy * 0.008));
+        prevMouse3D = { x: e.clientX, y: e.clientY };
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (!container || !threeRenderer) return;
+        const nw = container.clientWidth;
+        const nh = container.clientHeight;
+        threeCamera.aspect = nw / nh;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(nw, nh);
+      }, { passive: true });
+
+      function animate3D(time) {
+        requestAnimationFrame(animate3D);
+        if (!threeVisible || document.hidden) return;
+        if (!isDragging3D) targetRotY += 0.004;
+        threeGroup.rotation.y += (targetRotY - threeGroup.rotation.y) * 0.1;
+        threeGroup.rotation.x += (targetRotX - threeGroup.rotation.x) * 0.1;
+
+        carWheels.forEach(wMesh => { wMesh.rotation.x += 0.08; });
+        if (scannerLaser) {
+          scannerLaser.rotation.y = Math.sin(time * 0.002) * 0.55;
+        }
+        cloudPackets.forEach((pkt, idx) => {
+          const ang = time * 0.0018 + idx * (Math.PI * 2 / cloudPackets.length);
+          pkt.position.x = Math.cos(ang) * 1.9;
+          pkt.position.z = Math.sin(ang) * 1.9;
+          pkt.position.y = 0.6 + Math.sin(time * 0.003 + idx) * 0.35;
+        });
+
+        threeRenderer.render(threeScene, threeCamera);
+      }
+      requestAnimationFrame(animate3D);
+    }
+
+    function setupLazyThreeStage() {
+      const container = document.getElementById('three-project-stage');
+      if (!container) return;
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            initThreeStage();
+            threeVisible = true;
+            obs.disconnect();
+          }
+        }, { rootMargin: '300px' });
+        obs.observe(container);
+      } else {
+        initThreeStage();
+      }
+    }
+
+    function clearThreeGroup() {
+      while (threeGroup.children.length > 0) {
+        threeGroup.remove(threeGroup.children[0]);
+      }
+      carWheels = [];
+      scannerLaser = null;
+      cloudPackets = [];
+    }
+
+    function switchThreeModel(idx) {
+      currentThreeIndex = idx;
+      if (!threeInitialized) initThreeStage();
+      document.querySelectorAll('.three-switch-btn').forEach(btn => {
+        const active = Number(btn.getAttribute('data-3d-btn')) === idx;
+        btn.className = active
+          ? 'three-switch-btn px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500 text-slate-950 font-bold transition'
+          : 'three-switch-btn px-3 py-1 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-200 border border-slate-600/60 hover:border-emerald-400/50 transition';
+      });
+      const labels = [
+        '3D View: Lane-Keeping Autonomous Car (IoT + OpenCV)',
+        '3D View: Smart Traffic Violation Camera (AI + ANPR)',
+        '3D View: Fullstack Web Architecture (Client • API • DB)'
+      ];
+      document.getElementById('three-hud-label').textContent = labels[idx];
+      if (threeGroup) buildThreeModel(idx);
+    }
+
+    function buildThreeModel(idx) {
+      clearThreeGroup();
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.45, roughness: 0.25 });
+      const slateMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.35 });
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+      const asphaltMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.9 });
+      const emeraldMat = new THREE.MeshStandardMaterial({ color: 0xe09644, metalness: 0.4, roughness: 0.28 });
+      const blueMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.45, roughness: 0.25 });
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.25 });
+      const whiteGlow = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const amberGlow = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+      const redGlow = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+      if (idx === 0) {
+        // 1. Autonomous Car on Realistic Asphalt Track
+        const track = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.08, 6.2), asphaltMat);
+        track.position.y = -0.55;
+        threeGroup.add(track);
+
+        // Crisp White Lane Lines
+        [-0.98, 0.98].forEach(lx => {
+          const line = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 6.0), whiteGlow);
+          line.position.set(lx, -0.53, 0);
+          threeGroup.add(line);
+        });
+
+        // Silver-White Chassis + Dark Cabin + Emerald Trim
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.34, 2.24), silverMat);
+        body.position.y = 0.05;
+        threeGroup.add(body);
+
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.06, 2.25), emeraldMat);
+        stripe.position.y = 0.02;
+        threeGroup.add(stripe);
+
+        const topDeck = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.26, 1.25), slateMat);
+        topDeck.position.set(0, 0.35, -0.1);
+        threeGroup.add(topDeck);
+
+        // Headlights & Taillights
+        [-0.45, 0.45].forEach(hx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.05), amberGlow);
+          hl.position.set(hx, 0.06, 1.13);
+          threeGroup.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.05), redGlow);
+          tl.position.set(hx, 0.06, -1.13);
+          threeGroup.add(tl);
+        });
+
+        // Camera Mast + Cyan Vision Lens
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.48, 12), steelMat);
+        mast.position.set(0, 0.65, 0.42);
+        threeGroup.add(mast);
+
+        const camBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.24), slateMat);
+        camBox.position.set(0, 0.9, 0.48);
+        threeGroup.add(camBox);
+
+        const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.1, 16), cyanGlow);
+        lens.rotation.x = Math.PI / 2;
+        lens.position.set(0, 0.9, 0.61);
+        threeGroup.add(lens);
+
+        // 4 Dark Rubber Tires
+        const wheelGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.22, 20);
+        [[-0.75, -0.22, 0.72], [0.75, -0.22, 0.72], [-0.75, -0.22, -0.72], [0.75, -0.22, -0.72]].forEach(pos => {
+          const wh = new THREE.Mesh(wheelGeo, tireMat);
+          wh.rotation.z = Math.PI / 2;
+          wh.position.set(...pos);
+          threeGroup.add(wh);
+          carWheels.push(wh);
+        });
+      } else if (idx === 1) {
+        // 2. Smart Traffic Violation Camera Gantry
+        const road = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.08, 4.6), asphaltMat);
+        road.position.y = -0.55;
+        threeGroup.add(road);
+
+        // Crosswalk White Bars + Red Stop Line
+        [-1.3, -0.45, 0.45, 1.3].forEach(cx => {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.09, 0.75), whiteGlow);
+          bar.position.set(cx, -0.53, 1.35);
+          threeGroup.add(bar);
+        });
+        const stopLine = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.09, 0.16), redGlow);
+        stopLine.position.set(0, -0.53, 0.65);
+        threeGroup.add(stopLine);
+
+        // Brushed Steel Pole & Crossbar
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 2.8, 14), steelMat);
+        pole.position.set(-1.6, 0.85, -1.2);
+        threeGroup.add(pole);
+
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 0.14), steelMat);
+        arm.position.set(-0.2, 2.15, -1.2);
+        threeGroup.add(arm);
+
+        // Traffic Signal Light Head
+        const sigBox = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.66, 0.24), slateMat);
+        sigBox.position.set(-1.1, 1.95, -1.05);
+        threeGroup.add(sigBox);
+        const redDot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), redGlow);
+        redDot.position.set(-1.1, 2.12, -0.92);
+        threeGroup.add(redDot);
+
+        // AI Camera Unit + Cyan Scanning Laser Cone
+        const camMount = new THREE.Group();
+        camMount.position.set(0.25, 1.95, -1.1);
+        const camHousing = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.28, 0.54), silverMat);
+        camMount.add(camHousing);
+
+        const laserGeo = new THREE.ConeGeometry(1.1, 2.3, 16, 1, true);
+        const laserMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35 });
+        const cone = new THREE.Mesh(laserGeo, laserMat);
+        cone.position.set(0, -1.2, 0.9);
+        cone.rotation.x = -0.65;
+        camMount.add(cone);
+        threeGroup.add(camMount);
+        scannerLaser = camMount;
+
+        // Cobalt Blue Target Vehicle
+        const targetCar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.42, 1.85), blueMat);
+        targetCar.position.set(0.3, -0.26, 0.25);
+        threeGroup.add(targetCar);
+        const targetRoof = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.25, 1.0), slateMat);
+        targetRoof.position.set(0.3, 0.06, 0.15);
+        threeGroup.add(targetRoof);
+      } else {
+        // 3. Fullstack Web Architecture (Slate DB + Emerald API Core + Multi-color Orbit Packets)
+        const dbBase = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.48, 24), slateMat);
+        dbBase.position.y = -0.2;
+        threeGroup.add(dbBase);
+
+        const dbRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.04, 12, 36), cyanGlow);
+        dbRing.rotation.x = Math.PI / 2;
+        dbRing.position.y = 0.04;
+        threeGroup.add(dbRing);
+
+        // API Core Octahedron
+        const apiCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), emeraldMat);
+        apiCore.position.y = 1.0;
+        threeGroup.add(apiCore);
+
+        // Frontend Ring
+        const feRing = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.05, 12, 48), steelMat);
+        feRing.rotation.x = Math.PI / 2;
+        feRing.position.y = 0.6;
+        threeGroup.add(feRing);
+
+        // Multi-tone Orbiting Data Packets (Cyan, Amber, Emerald)
+        const pktMats = [cyanGlow, amberGlow, emeraldMat, cyanGlow, amberGlow, emeraldMat];
+        for (let i = 0; i < 6; i++) {
+          const pkt = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), pktMats[i]);
+          threeGroup.add(pkt);
+          cloudPackets.push(pkt);
+        }
+        return;
+      }
+    }
+
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      requestAnimationFrame(() => {
+        items.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('is-visible'), Math.min(idx * 55, 250));
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (typeof closeProjectModal === 'function') closeProjectModal();
+        if (typeof closeCertLightbox === 'function') closeCertLightbox();
+        if (typeof closeCVModal === 'function') closeCVModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateAvatars();
+      initScrollReveal();
+      renderProjects();
+      setupLazyThreeStage();
+    });
+  </script>
+</body>
+</html>

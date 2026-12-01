@@ -89,18 +89,7 @@
         linear-gradient(112deg, #04184b 0%, #081e54 34%, #0d121d 68%, #101012 100%);
     }
 
-    /* Interactive HTML5 Canvas */
-    #forest-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      transform: translateZ(0);
-    }
-
-    /* Main Content sits above canvas */
+    /* Main Content sits above background aura */
     #main-app {
       position: relative;
       z-index: 2;
@@ -341,7 +330,6 @@
       }
 
       .forest-bg-aura,
-      #forest-canvas,
       #preloader,
       #main-app,
       #project-modal,
@@ -395,9 +383,6 @@
   <!-- Deep Midnight Aura Background -->
   <div class="forest-bg-aura"></div>
 
-  <!-- Interactive HTML5 Canvas: Falling Petals + Click-to-Grow Branching Trees + Light Ripples -->
-  <canvas id="forest-canvas"></canvas>
-
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -406,11 +391,8 @@
     <!-- Inline Control Bar (Designed for Google Sites Embed — No Fixed Overlap) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-1 flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full forest-pill text-[11px] text-emerald-200/85">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span class="font-mono text-emerald-300 font-semibold">Kinh nghiệm • Experience</span>
-        <span class="hidden md:inline text-emerald-100/50">•</span>
-        <span class="hidden md:inline" data-i18n="canvas.hint">Nhấp vào nền tối để trồng cây xanh phát sáng</span>
-        <button type="button" onclick="clearCanvasTrees()" class="ml-1 font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 transition" data-i18n="canvas.clear">Dọn</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -501,6 +483,24 @@
 
 
 
+    <!-- Bottom Cross-Navigation Bar (Hoạt động trên mọi trang, không lỗi 404) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-8">
+      <div class="reveal-item p-4 sm:p-6 rounded-2xl bg-emerald-950/60 border border-emerald-400/30">
+        <p class="text-center font-mono text-[11px] uppercase tracking-wider text-emerald-300/80 mb-4 font-bold">
+          ĐIỀU HƯỚNG NHANH CÁC PHẦN TRANG
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/trang-chu.html" data-local-page="trang-chu.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.home">Trang chủ</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/gioi-thieu.html" data-local-page="gioi-thieu.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.about">Giới thiệu</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/ky-nang.html" data-local-page="ky-nang.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.skills">Kỹ năng</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/du-an.html" data-local-page="du-an.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.projects">Dự án</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/kinh-nghiem.html" data-local-page="kinh-nghiem.html" class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-semibold text-xs" data-i18n="nav.experience">Kinh nghiệm</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/triet-ly-song.html" data-local-page="triet-ly-song.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.philosophy">Triết lý sống</a>
+          <a href="https://datnguyen1706.github.io/CV-PORTFOLIO/lien-he.html" data-local-page="lien-he.html" class="px-4 py-2 rounded-xl bg-forest-900 border border-emerald-400/30 text-emerald-200 hover:bg-emerald-500 hover:text-forest-950 font-semibold text-xs transition" data-i18n="nav.contact">Liên hệ</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <footer class="border-t border-emerald-500/15 py-6 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
       <div class="font-mono">
@@ -516,12 +516,27 @@
 
 
   <script>
-    // Avatar URL (uses local repo file when hosted, automatically falls back to GitHub Raw inside Google Sites Embed Code)
+    // Media & Navigation Helpers (Works in GitHub Pages, Google Sites Embed Code, and Local Preview)
+    const BASE_PAGES_URL = "https://datnguyen1706.github.io/CV-PORTFOLIO/";
+    const IS_LOCAL_PREVIEW = (
+      window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1'
+    );
+    const IS_SANDBOX_EMBED = (
+      window.location.hostname.includes('googleusercontent.com') ||
+      window.location.hostname.includes('gstatic.com') ||
+      window.location.protocol === 'about:' ||
+      window.location.protocol === 'data:'
+    );
+
     const AVATAR_LOCAL = "./assets/avatar.jpg";
     const AVATAR_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/avatar.jpg";
-    const AVATAR_SRC = (window.location.hostname.includes('googleusercontent.com') || window.location.protocol === 'about:' || window.location.protocol === 'data:')
-      ? AVATAR_CDN
-      : AVATAR_LOCAL;
+    const AVATAR_SRC = IS_SANDBOX_EMBED ? AVATAR_CDN : AVATAR_LOCAL;
+
+    const GRAD_LOCAL = "./assets/graduation.jpg";
+    const GRAD_CDN = "https://raw.githubusercontent.com/Datnguyen1706/CV-PORTFOLIO/main/assets/graduation.jpg";
+    const GRAD_SRC = IS_SANDBOX_EMBED ? GRAD_CDN : GRAD_LOCAL;
 
     function hydrateAvatars() {
       document.querySelectorAll('img[data-avatar]').forEach(img => {
@@ -534,6 +549,24 @@
         };
         img.src = AVATAR_SRC;
       });
+      document.querySelectorAll('img[data-grad]').forEach(img => {
+        img.decoding = 'async';
+        img.onerror = function() {
+          if (this.src !== GRAD_CDN) {
+            this.onerror = null;
+            this.src = GRAD_CDN;
+          }
+        };
+        img.src = GRAD_SRC;
+      });
+    }
+
+    function hydratePageLinks() {
+      if (IS_LOCAL_PREVIEW) {
+        document.querySelectorAll('a[data-local-page]').forEach(a => {
+          a.setAttribute('href', './' + a.getAttribute('data-local-page'));
+        });
+      }
     }
 
     // =========================================================
@@ -578,11 +611,13 @@
         'card.interactHint': 'Di chuột nghiêng 3D • Kéo thả dây đeo • Nhấp thẻ để lật',
         'about.title': 'Giới thiệu & Định hướng',
         'about.spotlightBadge': 'Soi kính lúp',
-        'about.spotlightHint': 'Di chuột (hoặc chạm) vào ảnh để soi lớp ẩn Cyber-Forest bằng kính lúp xanh lá',
+        'about.spotlightHint': 'Di chuột (hoặc chạm) vào ảnh để soi lớp ẩn Midnight Blueprint',
+        'about.personalTitle': 'THÔNG TIN CÁ NHÂN',
+        'about.personalDesc': 'Sinh viên ngành Công nghệ Thông tin tại Đại học Lạc Hồng (Lac Hong University) với tinh thần ham học hỏi, tư duy logic và cẩn trọng trong công việc. Yêu thích kết hợp giữa Thiết kế UI/UX, Dựng video, Lập trình Website Fullstack và Hệ thống nhúng IoT — Thị giác máy tính (Computer Vision). Mục tiêu trở thành một kỹ sư công nghệ vững chuyên môn và giàu tính sáng tạo trong tương lai.',
         'about.eduLabel': 'HỌC VẤN • EDUCATION',
-        'about.eduSchool': 'Đại học Lạc Hồng (Lac Hong University)',
-        'about.eduMajor': 'Ngành Công nghệ Thông tin • Khoa Công nghệ Thông tin',
-        'about.eduDesc': 'Tích cực nghiên cứu ứng dụng thực tiễn giữa phần mềm Fullstack, thị giác máy tính (Computer Vision) và các mô hình IoT tự hành tại môi trường đào tạo định hướng công nghệ của Đại học Lạc Hồng.',
+        'about.eduHeading': 'Học vấn',
+        'about.eduBullet1': 'Đã hoàn thành chương trình học Tiểu học, THCS, THPT tại Lê Quý Đôn - Quyết Thắng với kết quả trung bình ở mức khá.',
+        'about.eduBullet2': 'Hiện tại tôi đang học ngành Công nghệ Thông tin tại đại học Lạc Hồng, với kết quả trung bình hàng năm khoảng 7,5đ.',
         'about.dir1Title': 'Thiết kế đồ họa',
         'about.dir1Desc': 'Thiết kế giao diện UI/UX hiện đại, bộ nhận diện thương hiệu, poster và trải nghiệm người dùng tinh tế với Figma, Photoshop & Illustrator.',
         'about.dir2Title': 'Dựng video',
@@ -661,11 +696,13 @@
         'card.interactHint': 'Hover to tilt 3D • Drag to pull • Click card to flip',
         'about.title': 'About & Career Focus',
         'about.spotlightBadge': 'Spotlight',
-        'about.spotlightHint': 'Hover (or touch) the portrait to reveal the hidden Cyber-Forest layer',
+        'about.spotlightHint': 'Hover (or touch) the portrait to reveal the hidden Midnight Blueprint layer',
+        'about.personalTitle': 'PERSONAL INFORMATION',
+        'about.personalDesc': 'Information Technology student at Lac Hong University (Class 25CT111) with strong curiosity, logical thinking, and careful craftsmanship. Passionate about combining UI/UX Design, Video Editing, Fullstack Web Development, and IoT / Computer Vision systems to build practical, creative products.',
         'about.eduLabel': 'EDUCATION',
-        'about.eduSchool': 'Lac Hong University (LHU)',
-        'about.eduMajor': 'Major: Information Technology • Faculty of IT',
-        'about.eduDesc': 'Actively researching practical applications bridging Fullstack software, Computer Vision, and autonomous IoT prototypes at Lac Hong University.',
+        'about.eduHeading': 'Education',
+        'about.eduBullet1': 'Completed Primary, Secondary, and High School programs at Le Quy Don - Quyet Thang School with good academic standing.',
+        'about.eduBullet2': 'Currently studying Information Technology at Lac Hong University with an annual average GPA around 7.5/10.',
         'about.dir1Title': 'Graphic & UI/UX Design',
         'about.dir1Desc': 'Crafting modern UI/UX interfaces, brand visuals, posters, and intuitive user journeys using Figma, Photoshop & Illustrator.',
         'about.dir2Title': 'Video Editing',
@@ -744,11 +781,13 @@
         'card.interactHint': '悬停3D倾斜 • 拖拽拉动挂绳 • 点击卡片正反翻转',
         'about.title': '个人简介与发展方向',
         'about.spotlightBadge': '聚光灯',
-        'about.spotlightHint': '移动鼠标（或触摸）照片，通过翠绿放大镜揭示隐藏图层',
+        'about.spotlightHint': '移动鼠标（或触摸）照片，揭示隐藏的蓝图图层',
+        'about.personalTitle': '个人信息',
+        'about.personalDesc': '雒鸿大学信息技术专业学生，具备扎实逻辑思维与严谨工作态度，热衷将 UI/UX 设计、视频剪辑、全栈网站开发与物联网视觉技术结合，打造富有创意的实用项目。',
         'about.eduLabel': '教育背景',
-        'about.eduSchool': '雒鸿大学 (Lac Hong University)',
-        'about.eduMajor': '信息技术专业 • 信息技术学院',
-        'about.eduDesc': '积极探索全栈软件、计算机视觉与自动驾驶物联网模型的跨界实践应用。',
+        'about.eduHeading': '教育背景',
+        'about.eduBullet1': '已完成黎贵敦－决胜学校的小学、初中及高中阶段课程，成绩良好。',
+        'about.eduBullet2': '目前就读于雒鸿大学信息技术专业，学年平均成绩约 7.5 分。',
         'about.dir1Title': '平面与 UI/UX 设计',
         'about.dir1Desc': '使用 Figma、Photoshop 与 Illustrator 打造现代 UI/UX 界面及视觉品牌设计。',
         'about.dir2Title': '视频剪辑与特效',
@@ -966,284 +1005,6 @@
     }
 
 
-    // =========================================================
-    // 5. HTML5 CANVAS: FALLING PETALS + CLICK-TO-GROW BRANCHING TREES + RIPPLES
-    // =========================================================
-    const canvas = document.getElementById('forest-canvas');
-    const ctx = canvas.getContext('2d');
-    let cw = 0, ch = 0;
-
-    const ambientPetals = [];
-    const burstPetals = [];
-    const ripples = [];
-    const trees = [];
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      cw = window.innerWidth;
-      ch = window.innerHeight;
-      canvas.width = Math.floor(cw * dpr);
-      canvas.height = Math.floor(ch * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    resizeCanvas();
-
-    class FallingPetal {
-      constructor(randomY = false) {
-        this.reset(randomY);
-      }
-      reset(randomY = false) {
-        this.x = Math.random() * cw;
-        this.y = randomY ? Math.random() * ch : -20;
-        this.size = 4 + Math.random() * 5.5;
-        this.vy = 0.45 + Math.random() * 0.75;
-        this.vx = (Math.random() - 0.5) * 0.55;
-        this.angle = Math.random() * Math.PI * 2;
-        this.spin = (Math.random() - 0.5) * 0.025;
-        this.swaySeed = Math.random() * Math.PI * 2;
-        this.alpha = 0.35 + Math.random() * 0.4;
-        const palette = ['#f5efe6', '#f3be7a', '#e09644', '#93c5fd', '#fffaf3'];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
-      }
-      update(time) {
-        this.y += this.vy;
-        this.x += this.vx + Math.sin(time * 0.0012 + this.swaySeed) * 0.4;
-        this.angle += this.spin;
-        if (this.y > ch + 25 || this.x < -30 || this.x > cw + 30) {
-          this.reset(false);
-        }
-      }
-      draw() {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.angle);
-        ctx.globalAlpha = this.alpha;
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.moveTo(0, -this.size);
-        ctx.quadraticCurveTo(this.size * 0.8, -this.size * 0.2, 0, this.size);
-        ctx.quadraticCurveTo(-this.size * 0.8, -this.size * 0.2, 0, -this.size);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    for (let i = 0; i < 24; i++) ambientPetals.push(new FallingPetal(true));
-
-    class BurstPetal {
-      constructor(x, y) {
-        const ang = Math.random() * Math.PI * 2;
-        const speed = 1.6 + Math.random() * 4.2;
-        this.x = x;
-        this.y = y;
-        this.vx = Math.cos(ang) * speed;
-        this.vy = Math.sin(ang) * speed - 1.4;
-        this.size = 4 + Math.random() * 4.5;
-        this.angle = Math.random() * Math.PI * 2;
-        this.spin = (Math.random() - 0.5) * 0.14;
-        this.life = 1;
-        this.decay = 0.012 + Math.random() * 0.008;
-        const palette = ['#f3be7a', '#f5efe6', '#e09644', '#93c5fd'];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
-      }
-      update() {
-        this.vx *= 0.98;
-        this.vy += 0.045;
-        this.x += this.vx;
-        this.y += this.vy;
-        this.angle += this.spin;
-        this.life -= this.decay;
-      }
-      draw() {
-        if (this.life <= 0) return;
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.angle);
-        ctx.globalAlpha = Math.max(0, this.life * 0.85);
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.size * 0.55, this.size, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    class LightRipple {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.r1 = 4;
-        this.r2 = 2;
-        this.alpha = 0.85;
-      }
-      update() {
-        this.r1 += 3.8;
-        this.r2 += 2.5;
-        this.alpha *= 0.95;
-      }
-      draw() {
-        if (this.alpha < 0.02) return;
-        ctx.save();
-        ctx.strokeStyle = '#f3be7a';
-        ctx.globalAlpha = this.alpha;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r1, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.globalAlpha = this.alpha * 0.45;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r2, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    class BranchingTree {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.createdAt = performance.now();
-        this.branches = [];
-        this.leaves = [];
-        this.maxDepth = 4;
-        this.opacity = 1;
-        this.seed = Math.random() * 100;
-        const baseLen = 40 + Math.random() * 22;
-        this.buildBranch(x, y, -Math.PI / 2 + (Math.random() - 0.5) * 0.14, baseLen, 6, 0);
-      }
-      buildBranch(x1, y1, angle, len, width, depth) {
-        const x2 = x1 + Math.cos(angle) * len;
-        const y2 = y1 + Math.sin(angle) * len;
-        this.branches.push({ x1, y1, x2, y2, width, depth });
-
-        if (depth >= 2) {
-          const leafCount = depth === this.maxDepth ? 4 : 2;
-          for (let i = 0; i < leafCount; i++) {
-            this.leaves.push({
-              x: x2 + (Math.random() - 0.5) * 14,
-              y: y2 + (Math.random() - 0.5) * 14,
-              r: 3.5 + Math.random() * 4,
-              depth,
-              color: Math.random() > 0.3 ? '#f3be7a' : (Math.random() > 0.45 ? '#f5efe6' : '#60a5fa'),
-              ang: Math.random() * Math.PI * 2
-            });
-          }
-        }
-
-        if (depth < this.maxDepth) {
-          const split = depth === 0 ? 2 : (Math.random() > 0.25 ? 2 : 3);
-          for (let i = 0; i < split; i++) {
-            const spread = (i === 0 ? -1 : i === 1 ? 1 : 0) * (0.3 + Math.random() * 0.24);
-            this.buildBranch(
-              x2, y2,
-              angle + spread + (Math.random() - 0.5) * 0.12,
-              len * (0.72 + Math.random() * 0.08),
-              Math.max(1.2, width * 0.68),
-              depth + 1
-            );
-          }
-        }
-      }
-      draw(now) {
-        const age = (now - this.createdAt) / 1000;
-        if (this.fading) this.opacity -= 0.02;
-        if (this.opacity <= 0) return false;
-
-        ctx.save();
-        ctx.globalAlpha = this.opacity;
-        const sway = Math.sin(now * 0.0014 + this.seed) * 1.5;
-
-        ctx.lineCap = 'round';
-        for (const b of this.branches) {
-          const startTime = b.depth * 0.13;
-          const tProg = Math.min(1, Math.max(0, (age - startTime) / 0.2));
-          if (tProg <= 0) continue;
-
-          const swayFactor = b.depth / this.maxDepth;
-          const cx2 = b.x1 + (b.x2 - b.x1) * tProg + sway * swayFactor;
-          const cy2 = b.y1 + (b.y2 - b.y1) * tProg;
-
-          ctx.strokeStyle = b.depth < 2 ? '#475569' : '#c9782b';
-          ctx.lineWidth = b.width;
-          ctx.beginPath();
-          ctx.moveTo(b.x1 + sway * Math.max(0, (b.depth - 1) / this.maxDepth), b.y1);
-          ctx.lineTo(cx2, cy2);
-          ctx.stroke();
-        }
-
-        ctx.globalAlpha = this.opacity * 0.88;
-        for (const lf of this.leaves) {
-          const startTime = lf.depth * 0.13 + 0.1;
-          const lProg = Math.min(1, Math.max(0, (age - startTime) / 0.24));
-          if (lProg <= 0) continue;
-
-          ctx.fillStyle = lf.color;
-          ctx.beginPath();
-          ctx.ellipse(lf.x + sway, lf.y, lf.r * 0.6 * lProg, lf.r * 1.1 * lProg, lf.ang, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-        return true;
-      }
-    }
-
-    function spawnTreeAt(x, y) {
-      ripples.push(new LightRipple(x, y));
-      for (let i = 0; i < 16; i++) burstPetals.push(new BurstPetal(x, y));
-      trees.push(new BranchingTree(x, y));
-      if (trees.length > 8) {
-        trees[0].fading = true;
-      }
-      playChime(1.1);
-    }
-
-    function clearCanvasTrees() {
-      trees.forEach(tr => tr.fading = true);
-    }
-
-    // Trigger tree growth on clicking background / non-control areas
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, input, textarea, select, label, #id-card-flip, #spotlight-stage, #three-project-stage, #project-modal, #cert-modal, #cv-modal, header')) {
-        return;
-      }
-      spawnTreeAt(e.clientX, e.clientY);
-    });
-
-    function animateCanvas(now) {
-      if (!document.hidden) {
-        ctx.clearRect(0, 0, cw, ch);
-
-        for (let i = trees.length - 1; i >= 0; i--) {
-          const alive = trees[i].draw(now);
-          if (!alive) trees.splice(i, 1);
-        }
-
-        for (const p of ambientPetals) {
-          p.update(now);
-          p.draw();
-        }
-
-        for (let i = burstPetals.length - 1; i >= 0; i--) {
-          burstPetals[i].update();
-          burstPetals[i].draw();
-          if (burstPetals[i].life <= 0) burstPetals.splice(i, 1);
-        }
-
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          ripples[i].update();
-          ripples[i].draw();
-          if (ripples[i].alpha < 0.02) ripples.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(animateCanvas);
-    }
-    requestAnimationFrame(animateCanvas);
-
-
 
     function escapeHtml(str) {
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1268,6 +1029,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       hydrateAvatars();
+      hydratePageLinks();
       initScrollReveal();
 
     });

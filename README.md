@@ -7,7 +7,7 @@ Dự án đã được tách thành **từng trang HTML độc lập** để d�
 | File | Trang tương ứng trên Google Sites | Nội dung chính |
 | :--- | :--- | :--- |
 | `trang-chu.html` | **Trang chủ** | Giới thiệu tổng quan, nút CTA, liên kết nhanh, Thẻ sinh viên 3D lật/kéo thả, CV Studio (A4 PDF) |
-| `gioi-thieu.html` | **Giới thiệu** | Ảnh chân dung soi kính lúp (Spotlight), Học vấn ĐH Lạc Hồng, 4 định hướng chuyên môn |
+| `gioi-thieu.html` | **Giới thiệu** | Thông tin cá nhân, Ảnh chân dung soi kính lúp (Spotlight), 4 định hướng chuyên môn & mục **Học vấn** (kèm ảnh Lễ Trưởng Thành & Tri Ân) |
 | `ky-nang.html` | **Kỹ năng & Chứng chỉ** | 4 nhóm kỹ năng (UI/UX, Video, Fullstack, IoT), kỹ năng mềm, xem minh chứng chứng chỉ |
 | `du-an.html` | **Dự án của tôi** | Bộ lọc dự án, mô hình 3D Three.js xoay tương tác, thẻ dự án & modal xem mã nguồn |
 | `kinh-nghiem.html` | **Kinh nghiệm** | Kinh nghiệm thực hành Lab IoT/AI và phát triển Website Fullstack & Media |
@@ -15,6 +15,7 @@ Dự án đã được tách thành **từng trang HTML độc lập** để d�
 | `lien-he.html` | **Liên hệ** | Thẻ sao chép nhanh SĐT/Email/GitHub, soạn tin nhắn (Zalo/Messenger/Email), Google Maps LHU, Guestbook |
 | `index.html` | **Bản gộp đầy đủ** | Toàn bộ các phần trong 1 trang duy nhất |
 | `assets/avatar.jpg` | **Ảnh đại diện** | Ảnh dùng chung (có thể thay thế trực tiếp bằng ảnh cùng tên) |
+| `assets/graduation.jpg` | **Ảnh Học vấn** | Ảnh Lễ Trưởng Thành & Tri Ân (TH-THCS-THPT Lê Quý Đôn - Quyết Thắng) |
 
 ---
 

@@ -1190,6 +1190,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (typeof closeProjectModal === 'function') closeProjectModal();
+        if (typeof closeHomeProjectsModal === 'function') closeHomeProjectsModal();
         if (typeof closeCertLightbox === 'function') closeCertLightbox();
         if (typeof closeCVModal === 'function') closeCVModal();
       }

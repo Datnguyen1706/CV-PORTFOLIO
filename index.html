@@ -447,10 +447,26 @@
     <!-- =========================================================
          SECTION 1: HERO & 3D LANYARD STUDENT ID CARD
     ========================================================== -->
-    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-8 max-w-7xl mx-auto">
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        <!-- Left Intro -->
-        <div class="lg:col-span-7 space-y-5">
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-12 px-4 sm:px-8 max-w-[1380px] mx-auto">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-center">
+        <!-- Left Photo Frame: Áo sơ mi trắng (giống ChiDat.Nexus) -->
+        <div class="lg:col-span-3 flex justify-center">
+          <div class="forest-glass rounded-3xl p-3 w-full max-w-[340px] lg:max-w-none shadow-2xl">
+            <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-emerald-400/30 bg-forest-950">
+              <img data-avatar alt="Nguyễn Chí Đạt — Sơ mi trắng" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between pointer-events-none">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] text-emerald-300 mb-1">25CT111 • LHU</span>
+                  <p class="text-sm font-bold text-white leading-tight">Nguyễn Chí Đạt</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Intro -->
+        <div class="lg:col-span-5 space-y-4">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full forest-glass text-xs font-mono text-emerald-300">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -459,40 +475,40 @@
             <span data-i18n="hero.badge">IT STUDENT • ĐẠI HỌC LẠC HỒNG</span>
           </div>
 
-          <div class="space-y-3 border-l-4 border-emerald-400 pl-4 py-1 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
-            <p class="text-xs sm:text-sm font-mono text-emerald-300/90 tracking-wide" data-i18n="hero.greeting">Xin chào, tôi là</p>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-emerald-gradient">
+          <div class="space-y-2 border-l-4 border-emerald-400 pl-4 py-1 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+            <p class="text-xs font-mono text-emerald-300/90 tracking-wide" data-i18n="hero.greeting">Xin chào, tôi là</p>
+            <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.1] text-emerald-gradient">
               Nguyễn Chí Đạt
             </h1>
-            <p class="text-sm sm:text-lg font-semibold text-emerald-100/90 leading-snug" data-i18n="hero.tagline">
+            <p class="text-sm sm:text-base font-semibold text-emerald-100/90 leading-snug" data-i18n="hero.tagline">
               Thiết kế UI/UX, Lập trình Fullstack &amp; Hệ thống IoT / Computer Vision.
             </p>
           </div>
 
-          <p class="text-sm sm:text-base text-emerald-100/80 max-w-2xl leading-relaxed" data-i18n="hero.desc">
+          <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed" data-i18n="hero.desc">
             Sinh viên ngành Công nghệ Thông tin (Lớp 25CT111 • MSSV: 125000004) tại Đại học Lạc Hồng. Đam mê kết hợp tư duy thẩm mỹ trong Thiết kế &amp; Dựng video với nền tảng kỹ thuật Web Fullstack, Trí tuệ nhân tạo (OpenCV) và Hệ thống nhúng IoT để tạo nên các sản phẩm thực tiễn, mượt mà.
           </p>
 
           <!-- 7 Skill Pills (Synced with ChiDat.Nexus) -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">UI/UX &amp; Figma</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">HTML5 / CSS3</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">JavaScript / React</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Node.js / SQL</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Python / OpenCV</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">ESP32 / IoT</span>
-            <span class="px-3 py-1.5 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-xs text-emerald-200">Video / Premiere</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">UI/UX &amp; Figma</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">HTML5 / CSS3</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">JavaScript / React</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">Node.js / SQL</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">Python / OpenCV</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">ESP32 / IoT</span>
+            <span class="px-2.5 py-1 rounded-full bg-forest-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-200">Video / Premiere</span>
           </div>
 
           <!-- Action CTA Row -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-forest-950 font-bold text-sm shadow-[0_0_25px_rgba(34,197,94,0.4)] transition transform hover:-translate-y-0.5">
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-forest-950 font-bold text-xs sm:text-sm shadow-[0_0_25px_rgba(34,197,94,0.4)] transition transform hover:-translate-y-0.5">
               <span data-i18n="hero.ctaProjects">Khám phá Dự án</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
-            <button type="button" onclick="openCVModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl forest-glass text-emerald-200 hover:text-white font-semibold text-sm transition transform hover:-translate-y-0.5">
+            <button type="button" onclick="openCVModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl forest-glass text-emerald-200 hover:text-white font-semibold text-xs sm:text-sm transition transform hover:-translate-y-0.5">
               <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
@@ -501,7 +517,7 @@
           </div>
 
           <!-- Status + Location + Social Row -->
-          <div class="pt-3 border-t border-emerald-500/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+          <div class="pt-2.5 border-t border-emerald-500/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/60">TRẠNG THÁI:</span>
               <span class="inline-flex items-center gap-1.5 font-semibold text-white">
@@ -515,24 +531,24 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2">
             <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
-              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl forest-glass text-[11px] font-mono text-emerald-200 hover:text-emerald-300">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
               <span>github.com/Datnguyen1706</span>
             </a>
 
             <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl forest-glass text-[11px] font-mono text-emerald-200 hover:text-emerald-300">
               <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">ZALO</span>
               <span>0773 903 913</span>
             </a>
 
             <a href="mailto:lenguyenthanhdat356@gmail.com"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl forest-glass text-xs font-mono text-emerald-200 hover:text-emerald-300">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl forest-glass text-[11px] font-mono text-emerald-200 hover:text-emerald-300">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
               <span>lenguyenthanhdat356@gmail.com</span>
@@ -541,7 +557,7 @@
         </div>
 
         <!-- Right: Upgraded 3D Spring-Pendulum Lanyard Student ID Card -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+        <div class="lg:col-span-4 flex flex-col items-center justify-center relative">
           <div id="lanyard-stage" class="lanyard-perspective relative w-full max-w-[356px] flex flex-col items-center select-none pt-2 pb-4">
             <!-- Top Anchor Pin / Grommet -->
             <div class="relative z-30 flex flex-col items-center">
